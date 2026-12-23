@@ -32,7 +32,9 @@
     }
   } @else if (v.fase === 'juego' && soyBoton()) {
     <main class="boton-final" [style.background]="p.color(yo.equipo)">
-      <h1>{{ p.nombreEquipo(yo.equipo!) }}</h1>
+      @if (p.paso() !== 'activo') {
+        <h1>{{ p.nombreEquipo(yo.equipo!) }}</h1>
+      }
       @switch (p.paso()) {
         @case ('activo') {
           <button
@@ -41,19 +43,22 @@
             [style.--equipo]="p.color(yo.equipo)"
             (click)="presionar()"
           >
-            @if (esUltimo()) {
-              ¡VICTORIA!
-            } @else {
-              <small>Participante</small>{{ turno() }}
-            }
+            <span class="nombre">{{ p.nombreEquipo(yo.equipo!) }}</span>
+            <span class="centro-pulsador">
+              @if (esUltimo()) {
+                ¡VICTORIA!
+              } @else {
+                <small>Participante</small>{{ turno() }}
+              }
+            </span>
+            <small>
+              {{
+                esUltimo()
+                  ? 'La última persona presiona para ganar.'
+                  : 'Van ' + (turno() - 1) + ' de ' + v.meta + '.'
+              }}
+            </small>
           </button>
-          <p>
-            {{
-              esUltimo()
-                ? 'La última persona presiona para ganar.'
-                : 'Van ' + (turno() - 1) + ' de ' + v.meta + '.'
-            }}
-          </p>
         }
         @case ('cuenta') {
           <p class="gigante">{{ cuenta() }}</p>
