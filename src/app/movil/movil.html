@@ -39,21 +39,19 @@
             class="pulsador"
             [class.victoria]="esUltimo()"
             [style.--equipo]="p.color(yo.equipo)"
-            (click)="presionar()"
+            (pointerdown)="tocar($event)"
+            (click)="teclado($event)"
+            (contextmenu)="$event.preventDefault()"
           >
+            <span>{{ p.nombreEquipo(yo.equipo!) }}</span>
             @if (esUltimo()) {
-              ¡VICTORIA!
+              <strong>¡VICTORIA!</strong>
+              <span>La última persona toca la pantalla para ganar</span>
             } @else {
-              <small>Participante</small>{{ turno() }}
+              <strong><small>Participante</small>{{ turno() }}</strong>
+              <span>Toca la pantalla. Van {{ turno() - 1 }} de {{ v.meta }}</span>
             }
           </button>
-          <p>
-            {{
-              esUltimo()
-                ? 'La última persona presiona para ganar.'
-                : 'Van ' + (turno() - 1) + ' de ' + v.meta + '.'
-            }}
-          </p>
         }
         @case ('cuenta') {
           <p class="gigante">{{ cuenta() }}</p>

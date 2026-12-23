@@ -78,7 +78,15 @@ export class Movil {
     }
     this.subiendo.set(false);
   }
-  presionar() {
+  // Cuenta al apoyar el dedo, así sirve también un manotazo que resbala o usa varios dedos
+  tocar(e: PointerEvent) {
+    if (e.isPrimary) this.presionar();
+  }
+  /** Con teclado no hay puntero. El clic que sigue a un toque se ignora: ya se contó. */
+  teclado(e: MouseEvent) {
+    if (e.detail === 0) this.presionar();
+  }
+  private presionar() {
     if (this.p.paso() !== 'activo') return;
     pip(this.esUltimo() ? 1400 : 700, 0.12);
     this.p.hacer('presionar', { ronda: this.p.vista().ronda, n: this.turno() });
