@@ -68,4 +68,6 @@ Un celular sin conexión por más de 2 minutos termina su sesión. Al volver pue
 - `npm test` prueba las reglas de la partida.
 - `npm run servidor` y `npm run dev`, en dos ventanas, abren la página en http://localhost:4200 y la recargan con cada cambio.
 
+Para probar sin más personas, `node servidor/simular.js` agrega tres celulares simulados que votan, eligen y presionan solos. Con Docker: `docker compose exec juegos node servidor/simular.js`.
+
 Las fuentes Lilita One, Figtree y Bangers usan la licencia SIL OFL 1.1.
