@@ -14,6 +14,9 @@
           }}
         </p>
         <app-marcador />
+        @if (v.fase === 'final') {
+          <app-compartir />
+        }
       </main>
     } @else {
       <main class="resultado perdio">
@@ -22,6 +25,9 @@
           {{ v.fase === 'final' ? 'Otra vez será' : 'Ganó ' + p.nombreEquipo(1 - yo.equipo!) }}
         </h1>
         <app-marcador />
+        @if (v.fase === 'final') {
+          <app-compartir />
+        }
       </main>
     }
   } @else if (v.fase === 'juego' && soyBoton()) {
@@ -80,6 +86,7 @@
             <ng-container [ngTemplateOutlet]="elegirBoton" />
           }
           <app-marcador />
+          <app-compartir />
         }
         @case ('final') {
           <h1>
@@ -87,6 +94,7 @@
             gana la yincana
           </h1>
           <app-marcador />
+          <app-compartir />
         }
         @case ('equipos') {
           @if (v.modo === 'elegir') {
@@ -197,7 +205,10 @@
                   (change)="foto($event)"
                 />
               </label>
-              <p>Aparecerá en el HOST cuando ganen. Se borra al terminar la yincana o la sesión.</p>
+              <p>
+                Aparecerá en el HOST y en la imagen que cualquiera puede compartir en Instagram. La
+                página la borra al terminar la yincana o la sesión; lo publicado no se borra.
+              </p>
             </section>
             <ng-container [ngTemplateOutlet]="elegirBoton" />
             <button

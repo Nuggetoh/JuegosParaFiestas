@@ -1,5 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, effect, inject, signal } from '@angular/core';
+import { Compartir } from '../comunes/compartir';
 import { Confeti } from '../comunes/confeti';
 import { mantenerDespierto } from '../comunes/despierto';
 import { Marcador } from '../comunes/marcador';
@@ -12,7 +13,7 @@ import { PartidaService } from '../partida.service';
 
 @Component({
   selector: 'app-movil',
-  imports: [Confeti, DatosPersona, Marcador, Materiales, NgTemplateOutlet],
+  imports: [Compartir, Confeti, DatosPersona, Marcador, Materiales, NgTemplateOutlet],
   templateUrl: './movil.html',
 })
 export class Movil {

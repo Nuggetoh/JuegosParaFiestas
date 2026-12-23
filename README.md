@@ -45,6 +45,8 @@ No necesita cuenta de Cloudflare ni dominio. Ten en cuenta:
 7. En cada juego, el HOST enseña el tutorial y da la señal. El botón muestra el número de cada participante y en la última pulsación dice **¡VICTORIA!** Gana el primer equipo que llega. Si los equipos son desiguales, ambos presionan tantas veces como el más grande.
 8. Si hay empate, se juega un desempate. En la siguiente yincana cada persona conserva o cambia su apodo.
 
+**Compartir en Instagram** aparece en los celulares durante los juegos y al final. Crea una imagen con los equipos, sus colores y fotos, y abre el menú de compartir del celular. Cada persona elige Instagram y publica con su propia cuenta. El menú necesita el enlace de Cloudflare; con `Iniciar.bat` la imagen se descarga.
+
 **Terminar sesión**, en el HOST, borra apodos, fotos y puntajes. Las fotos solo existen en la memoria del servidor y nunca se escriben en el disco.
 
 Un celular sin conexión por más de 2 minutos termina su sesión. Al volver puede recuperar su lugar en la partida en curso.

@@ -744,6 +744,9 @@ section > h2:not(:first-child) {
 .resultado .marcador b {
   font-size: 48px;
 }
+app-compartir {
+  display: grid;
+}
 .resultado.perdio {
   background: #38424f;
 }
