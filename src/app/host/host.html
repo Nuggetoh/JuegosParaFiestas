@@ -40,7 +40,7 @@
         <div class="dos">
           <section class="columna">
             <h1>Únanse a la fiesta</h1>
-            <p>Conecten sus celulares a este mismo wifi y escaneen el código.</p>
+            <p>Conecten sus celulares al wifi de la casa y escaneen el código.</p>
             @if (url(); as u) {
               <app-qr [texto]="u" />
               <p class="direccion">{{ u }}</p>
@@ -53,7 +53,13 @@
                 </select>
               }
             } @else {
-              <p class="panel">El computador de la fiesta no está conectado a ninguna red.</p>
+              <p class="panel">
+                {{
+                  v.tunel
+                    ? 'Preparando el enlace. Puede tardar hasta un minuto.'
+                    : 'El computador de la fiesta no está conectado a ninguna red.'
+                }}
+              </p>
             }
           </section>
           <section class="columna">

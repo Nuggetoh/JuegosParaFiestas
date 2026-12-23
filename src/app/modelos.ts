@@ -45,6 +45,8 @@ export interface Vista {
   desde: number | null;
   ganadores: number[];
   ahora: number;
+  version: string;
+  tunel: boolean;
   urls: { red: string; url: string }[];
 }
 export interface MaterialLista {

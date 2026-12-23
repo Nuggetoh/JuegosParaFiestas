@@ -3,6 +3,7 @@ import { Component, computed, effect, inject, signal } from '@angular/core';
 import { Beber } from '../beber/beber';
 import { Cancha } from '../comunes/cancha';
 import { Confeti } from '../comunes/confeti';
+import { mantenerDespierto } from '../comunes/despierto';
 import { Marcador } from '../comunes/marcador';
 import { Materiales } from '../comunes/materiales';
 import { Presentacion } from './presentacion';
@@ -64,6 +65,7 @@ export class Host {
   });
 
   constructor() {
+    mantenerDespierto(true);
     effect(() => {
       const paso = this.p.paso();
       if (this.p.vista().fase !== 'juego') return;

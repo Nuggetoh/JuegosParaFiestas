@@ -13,6 +13,27 @@ Después no hace falta internet. Si Windows pregunta por el firewall, permite el
 
 Abre la dirección que aparece en la ventana desde un televisor o una tablet y elige **Usar esta pantalla como HOST**. Los demás escanean el código QR.
 
+## Abrir la fiesta con un enlace de Cloudflare
+
+Sirve cuando los celulares no logran entrar por la dirección local. Todos entran por un enlace
+`https://….trycloudflare.com`, pero la página solo abre desde el wifi de la casa.
+
+1. Instala [Docker Desktop](https://www.docker.com/products/docker-desktop/) y ábrelo.
+2. Abre `Iniciar con Cloudflare.bat`. En Mac o Linux: `docker compose up --build`.
+3. En el computador se abre `http://localhost:4321` con el enlace y su código QR. Ábrelo primero
+   en el televisor o la tablet que será el HOST.
+4. Para terminar, presiona una tecla en la ventana. En Mac o Linux: `docker compose down`.
+
+No necesita cuenta de Cloudflare ni dominio. Ten en cuenta:
+
+- El enlace cambia cada vez que se abre la fiesta.
+- Necesita internet durante toda la fiesta. Sin internet, usa `Iniciar.bat`.
+- El wifi se reconoce por su dirección pública de internet. Un celular con datos móviles, VPN o
+  Relay privado de iCloud queda fuera aunque esté en la casa.
+- Algunos proveedores comparten una misma dirección entre varios clientes. Uno de ellos podría
+  entrar si tuviera el enlace, así que no lo publiques.
+- Los túneles gratuitos son para pruebas y Cloudflare no garantiza que estén siempre disponibles.
+
 ## Cómo va una yincana
 
 1. Cada persona entra con un apodo único y su sexo.

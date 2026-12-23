@@ -1,17 +1,35 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { Afiche } from '../comunes/afiche';
+import { Qr } from '../comunes/qr';
 import { PartidaService } from '../partida.service';
 import { DatosPersona } from './datos-persona';
 
 @Component({
   selector: 'app-entrada',
-  imports: [Afiche, DatosPersona],
+  imports: [Afiche, DatosPersona, Qr],
   template: `
     <header class="afiche">
       <h1>Juegos para la fiesta</h1>
       <app-afiche />
     </header>
     <main class="angosto columna">
+      @if (p.enlace(); as e) {
+        @if (e.tunel) {
+          <section class="panel columna">
+            <h2>Abran este enlace en los demás aparatos</h2>
+            @if (e.url) {
+              <app-qr [texto]="e.url" />
+              <p class="direccion">{{ e.url }}</p>
+              <p>
+                Solo funciona con el wifi de la casa. Ábranlo primero en el televisor o la tablet
+                que será el HOST.
+              </p>
+            } @else {
+              <p>Preparando el enlace. Puede tardar hasta un minuto.</p>
+            }
+          </section>
+        }
+      }
       @if (ausentes().length) {
         <section class="panel columna">
           <h2>¿Se te cortó la conexión?</h2>

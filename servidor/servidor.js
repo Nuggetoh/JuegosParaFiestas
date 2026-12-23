@@ -5,6 +5,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { Partida } = require('./partida');
+const { Tunel, AVISO } = require('./tunel');
 
 const WEB = path.join(__dirname, '..', 'dist', 'juegos-para-fiestas', 'browser');
 const TIPOS = {
@@ -15,9 +16,10 @@ const TIPOS = {
   '.svg': 'image/svg+xml',
   '.txt': 'text/plain; charset=utf-8',
 };
-const LATIDO = 5_000; // el servidor avisa que sigue vivo
+const ESPERA = 20_000; // cuánto queda abierta una consulta sin novedades
+const SILENCIO = 6_000; // sin consultas de un aparato, se considera desconectado
+const MAX_ESPERAS = 150; // el túnel gratuito admite 200 solicitudes a la vez
 const FOTO_MAX = 2_000_000;
-const SILENCIO = 25_000; // sin latidos del celular, se considera desconectado
 
 if (!fs.existsSync(path.join(WEB, 'index.html'))) {
   console.error('Falta compilar la página. Ejecuta: npm install && npm run build');
@@ -35,7 +37,13 @@ const archivos = new Map();
 archivos.set('/', path.join(WEB, 'index.html'));
 
 const partida = new Partida();
-const conexiones = new Set(); // {ficha, res, visto}
+const tunel = new Tunel(process.env.TUNEL);
+// Cada aparato mantiene una consulta abierta que se responde cuando algo cambia. Se usa esto
+// y no eventos del servidor porque los túneles gratuitos de Cloudflare no los admiten.
+const esperas = new Set(); // {ficha, res, reloj}
+const presentes = new Map(); // ficha: última vez que se supo del aparato
+const arranque = Date.now().toString(36);
+let cambios = 0;
 let puerto = Number(process.argv[2]) || 4321;
 
 // Direcciones de este computador. Las de redes virtuales van al final.
@@ -56,13 +64,26 @@ function direcciones() {
   return lista.sort((a, b) => a.orden - b.orden).map(({ red, url }) => ({ red, url }));
 }
 
-function enviar(c) {
+const version = () => `${arranque}-${cambios}`;
+function responder(c) {
+  esperas.delete(c);
+  clearTimeout(c.reloj);
+  presentes.set(c.ficha, Date.now());
   const vista = partida.vista(c.ficha);
-  const datos = { ...vista, ahora: Date.now(), urls: vista.rol === 'host' ? direcciones() : [] };
-  c.res.write(`data: ${JSON.stringify(datos)}\n\n`);
+  json(c.res, 200, {
+    ...vista,
+    version: version(),
+    ahora: Date.now(),
+    tunel: tunel.activo,
+    urls: vista.rol === 'host' ? enlaces() : [],
+  });
 }
-const avisar = () => conexiones.forEach(enviar);
-const conectado = (ficha) => [...conexiones].some((c) => c.ficha === ficha);
+const enlaces = () =>
+  tunel.activo ? (tunel.url ? [{ red: 'Cloudflare', url: tunel.url }] : []) : direcciones();
+function avisar() {
+  cambios++;
+  [...esperas].forEach(responder);
+}
 
 function json(res, codigo, cuerpo) {
   res.writeHead(codigo, {
@@ -87,10 +108,12 @@ function leer(req, maximo) {
   });
 }
 const origenValido = (req) =>
-  !req.headers.origin || req.headers.origin === `http://${req.headers.host}`;
+  !req.headers.origin ||
+  [`http://${req.headers.host}`, `https://${req.headers.host}`].includes(req.headers.origin);
 const fichaValida = (f) => typeof f === 'string' && /^[a-f0-9]{40}$/.test(f);
 // Solo se atiende por IP, localhost o el nombre del equipo, para que otra web no dé órdenes
 function hostValido(h) {
+  if (tunel.nombre && h === tunel.nombre) return true;
   const n = String(h || '')
     .replace(/:\d+$/, '')
     .toLowerCase();
@@ -108,20 +131,48 @@ const servidor = http.createServer(async (req, res) => {
     return json(res, 400, { error: 'Dirección no válida.' });
   }
 
-  if (req.method === 'GET' && url.pathname === '/api/eventos') {
+  const porTunel = tunel.esTunel(req);
+  if (porTunel) {
+    const ip = req.headers['cf-connecting-ip'];
+    if (req.method === 'POST' && url.pathname === '/api/red') {
+      const ok = tunel.autorizar(url.searchParams.get('codigo'), ip);
+      res.writeHead(ok ? 204 : 403);
+      return res.end();
+    }
+    if (!tunel.permite(ip)) {
+      if (url.pathname.startsWith('/api/'))
+        return json(res, 403, { error: 'Conéctate al wifi de la fiesta.', wifi: true });
+      res.writeHead(403, {
+        'Content-Type': 'text/html; charset=utf-8',
+        'Cache-Control': 'no-store',
+      });
+      return res.end(AVISO);
+    }
+  } else if (req.method === 'GET' && url.pathname === '/api/enlace') {
+    // Solo responde en este computador: la página usa el código para autorizar su red
+    return json(res, 200, { tunel: tunel.activo, url: tunel.url, codigo: tunel.codigo });
+  }
+
+  if (req.method === 'GET' && url.pathname === '/api/estado') {
     const ficha = url.searchParams.get('ficha');
-    if (!fichaValida(ficha) || conexiones.size >= 200)
-      return json(res, 400, { error: 'No se pudo conectar.' });
-    res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store' });
-    const c = { ficha, res, visto: Date.now() };
-    conexiones.add(c);
-    partida.conexion(ficha, true);
-    res.on('close', () => {
-      conexiones.delete(c);
-      if (!conectado(ficha)) partida.conexion(ficha, false);
+    if (!fichaValida(ficha)) return json(res, 400, { error: 'Recarga la página.' });
+    if (esperas.size >= MAX_ESPERAS) return json(res, 503, { error: 'La sala está llena.' });
+    const nuevo = !presentes.has(ficha);
+    presentes.set(ficha, Date.now());
+    if (nuevo) {
+      partida.conexion(ficha, true);
       avisar();
+    }
+    const c = { ficha, res };
+    if (url.searchParams.get('v') !== version()) return responder(c);
+    c.reloj = setTimeout(() => responder(c), ESPERA);
+    esperas.add(c);
+    res.on('close', () => {
+      clearTimeout(c.reloj);
+      // Si se cortó sin respuesta, el aparato tiene un segundo para volver a consultar
+      if (esperas.delete(c)) presentes.set(ficha, Date.now() - SILENCIO + 1000);
     });
-    return avisar();
+    return;
   }
 
   if (req.method === 'POST' && url.pathname === '/api/foto') {
@@ -147,7 +198,7 @@ const servidor = http.createServer(async (req, res) => {
     return res.end(foto);
   }
 
-  if (req.method === 'POST' && ['/api/accion', '/api/latido'].includes(url.pathname)) {
+  if (req.method === 'POST' && url.pathname === '/api/accion') {
     if (!origenValido(req)) return json(res, 403, { error: 'Origen no permitido.' });
     if (!/^application\/json/.test(req.headers['content-type'] || ''))
       return json(res, 415, { error: 'Formato no válido.' });
@@ -159,8 +210,6 @@ const servidor = http.createServer(async (req, res) => {
       return;
     }
     if (!fichaValida(cuerpo?.ficha)) return json(res, 400, { error: 'Recarga la página.' });
-    for (const c of conexiones) if (c.ficha === cuerpo.ficha) c.visto = Date.now();
-    if (url.pathname === '/api/latido') return json(res, 200, {});
     const error = partida.aplicar(cuerpo.ficha, cuerpo.op);
     if (error) return json(res, 400, { error });
     avisar();
@@ -180,12 +229,26 @@ const servidor = http.createServer(async (req, res) => {
 });
 
 setInterval(() => {
-  for (const c of conexiones) {
-    if (Date.now() - c.visto > SILENCIO) c.res.destroy();
-    else c.res.write('event: latido\ndata: 1\n\n');
+  let cambio = false;
+  const abiertas = new Set([...esperas].map((c) => c.ficha));
+  for (const [ficha, visto] of presentes) {
+    if (abiertas.has(ficha) || Date.now() - visto < SILENCIO) continue;
+    presentes.delete(ficha);
+    partida.conexion(ficha, false);
+    cambio = true;
   }
-  if (partida.revisarSesiones()) avisar();
-}, LATIDO);
+  if (partida.revisarSesiones() || cambio) avisar();
+}, 1000);
+
+// Vigila el túnel: seguido hasta que responde, y después por si la casa cambia de dirección
+async function vigilarTunel() {
+  if (await tunel.revisar()) {
+    if (tunel.url) console.log(`\n  Enlace para el wifi de la casa: ${tunel.url}\n`);
+    avisar();
+  }
+  setTimeout(vigilarTunel, tunel.listo ? 60_000 : 3000);
+}
+if (tunel.activo) vigilarTunel();
 
 let intentos = 0;
 servidor.on('error', (e) => {
@@ -197,10 +260,14 @@ servidor.on('listening', () => {
   const casa = `http://localhost:${puerto}`;
   console.log('\n  La fiesta está lista\n');
   console.log(`  En este computador: ${casa}\n`);
-  console.log('  En los aparatos conectados al mismo wifi:');
-  for (const d of direcciones()) console.log(`    ${d.url}   (${d.red})`);
+  if (tunel.activo) console.log('  Preparando el enlace de Cloudflare…');
+  else {
+    console.log('  En los aparatos conectados al mismo wifi:');
+    for (const d of direcciones()) console.log(`    ${d.url}   (${d.red})`);
+  }
   console.log('\n  Deja esta ventana abierta. Para terminar, ciérrala.\n');
   if (process.platform === 'win32' && process.env.ABRIR)
     require('child_process').exec(`start "" "${casa}"`);
 });
+process.on('SIGTERM', () => process.exit(0));
 servidor.listen(puerto, '0.0.0.0');

@@ -1,6 +1,7 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, effect, inject, signal } from '@angular/core';
 import { Confeti } from '../comunes/confeti';
+import { mantenerDespierto } from '../comunes/despierto';
 import { Marcador } from '../comunes/marcador';
 import { Materiales } from '../comunes/materiales';
 import { reducir } from '../comunes/foto';
@@ -48,6 +49,7 @@ export class Movil {
   });
 
   constructor() {
+    effect(() => mantenerDespierto(this.soyBoton()));
     effect(() => {
       const paso = this.p.paso();
       if (this.soyBoton() && paso === 'activo') pip(1200, 0.3);

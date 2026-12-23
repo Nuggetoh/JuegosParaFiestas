@@ -10,7 +10,11 @@ import { PartidaService } from './partida.service';
   template: `
     @if (!p.conectado()) {
       <p class="franja" role="alert">
-        Sin conexión con la fiesta. Revisa el wifi, volveremos a intentarlo.
+        {{
+          p.sinWifi()
+            ? 'Saliste del wifi de la casa. Vuelve a conectarte para seguir jugando.'
+            : 'Sin conexión con la fiesta. Revisa el wifi, volveremos a intentarlo.'
+        }}
       </p>
     }
     @if (p.cargando()) {

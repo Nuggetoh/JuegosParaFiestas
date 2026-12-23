@@ -7,7 +7,7 @@
     "build": "ng build",
     "servidor": "node servidor/servidor.js",
     "dev": "ng serve --proxy-config proxy.conf.json",
-    "test": "node --test servidor/partida.test.js"
+    "test": "node --test servidor/partida.test.js servidor/tunel.test.js"
   },
   "private": true,
   "packageManager": "npm@10.9.9",

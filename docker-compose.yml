@@ -1,0 +1,16 @@
+# La página y un túnel gratuito de Cloudflare. No necesita cuenta ni dominio.
+# El enlace cambia cada vez que se levanta.
+name: juegos-para-fiestas
+services:
+  juegos:
+    build: .
+    environment:
+      TUNEL: http://tunel:2000
+    ports:
+      - '127.0.0.1:4321:4321' # solo este computador; los demás entran por el enlace
+  tunel:
+    image: cloudflare/cloudflared:2026.12.2
+    command: tunnel --no-autoupdate --metrics 0.0.0.0:2000 --url http://juegos:4321
+    restart: on-failure
+    depends_on:
+      - juegos
