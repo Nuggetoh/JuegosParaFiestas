@@ -305,29 +305,6 @@ app-movil .marcador b {
   -webkit-user-select: none;
 }
 /* HOST */
-.barra {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 14px;
-  padding: 8px clamp(16px, 3vw, 48px);
-  background: var(--coral);
-  color: #36101a;
-}
-.barra button {
-  min-height: 44px;
-  font-size: 15px;
-}
-.host {
-  padding: clamp(16px, 2.4vw, 40px) clamp(16px, 3vw, 48px);
-  max-width: 1800px;
-  margin: auto;
-  font-size: clamp(17px, 1.45vw, 26px);
-}
-.host.pleno {
-  display: grid;
-  gap: clamp(14px, 1.8vw, 28px);
-}
 .dos,
 .tres {
   display: grid;
@@ -488,13 +465,6 @@ section > h2:not(:first-child) {
 .pasos span {
   padding-top: 5px;
 }
-.gana {
-  background: var(--sun);
-  color: #36101a;
-  border-radius: 18px;
-  padding: 16px 18px;
-  font-size: 1.12em;
-}
 .gigante {
   font: clamp(90px, 20vw, 300px)/1 var(--h);
   font-variant-numeric: tabular-nums;
@@ -502,30 +472,7 @@ section > h2:not(:first-child) {
 .gigante.reloj {
   font-size: clamp(70px, 12vw, 200px);
 }
-.triunfo {
-  font-size: clamp(40px, 7vw, 110px);
-}
-
 /* Juegos para beber */
-.noche {
-  --bg: #4a1024;
-  --card: #6b1c36;
-  --line: #8f3450;
-  --ink: #ffeee8;
-  --soft: #e3b5bd;
-  --teal: #ffd257;
-  --onteal: #36101a;
-  background: #4a1024;
-  color: var(--ink);
-  min-height: 100vh;
-  padding: 24px max(16px, calc(50vw - 640px));
-  display: grid;
-  align-content: start;
-  gap: 20px;
-}
-.noche > button {
-  justify-self: start;
-}
 .rejilla {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
@@ -575,7 +522,7 @@ section > h2:not(:first-child) {
     transition: none !important;
   }
 }
-.tutorial .cancha svg {
+.cancha svg {
   max-height: 33vh;
   margin: auto;
 }
@@ -769,46 +716,6 @@ app-compartir {
   line-height: 1;
   animation: caer 1.6s ease-in-out infinite alternate;
 }
-.pantalla-victoria {
-  position: fixed;
-  inset: 0;
-  z-index: 4;
-  overflow: auto;
-  color: #fff;
-  display: grid;
-  align-content: safe center;
-  justify-items: center;
-  gap: clamp(12px, 2.4vh, 28px);
-  padding: 72px 3vw 24px;
-  text-align: center;
-  animation: abrir 0.9s ease-out both;
-}
-.pantalla-victoria h1 {
-  font-size: clamp(34px, min(5.4vw, 9vh), 110px);
-  animation: saltar 0.7s 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) both;
-}
-.pantalla-victoria img {
-  max-height: 34vh;
-  max-width: min(80vw, 900px);
-  border: 10px solid #fff;
-  border-radius: 10px;
-  box-shadow: 0 12px 0 #0004;
-  animation: ladear 0.8s 0.3s cubic-bezier(0.2, 1.4, 0.4, 1) both;
-}
-.pantalla-victoria .marcador div {
-  border: 3px solid #fff;
-}
-.pantalla-victoria button {
-  position: relative;
-  z-index: 1;
-}
-.pantalla-victoria .fila {
-  justify-content: center;
-}
-.barra {
-  position: relative;
-  z-index: 5;
-}
 .confeti {
   position: absolute;
   inset: 0;
@@ -968,7 +875,305 @@ app-materiales {
   gap: 20px;
 }
 .resultado > :not(app-confeti),
-.pantalla-victoria > :not(app-confeti) {
+.pantalla-victoria > :not(app-confeti, app-telon) {
   position: relative;
   z-index: 1;
+}
+
+/* HOST: concurso de televisión */
+@font-face {
+  font-family: Bowlby;
+  src: url(/fuentes/bowlby.woff2) format('woff2');
+  font-display: swap;
+}
+.concurso {
+  color-scheme: light;
+  --bg: #fffaf0;
+  --card: #ffefcc;
+  --ink: #2b0719;
+  --soft: #7a3049;
+  --line: #ecc98a;
+  --teal: #ffc53d;
+  --onteal: #2b0719;
+  --rojo: #b3202f;
+  --noche: #2b0719;
+  --h: Bowlby, Lilita, 'Arial Black', sans-serif;
+  --tela: 0px; /* cuánto se ve de cada cortina */
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: safe center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #4a0d2b;
+  color: var(--ink);
+  font-size: clamp(17px, min(1.4vw, 2.3vh), 30px);
+  padding: clamp(12px, 2.4vh, 30px) calc(12px + var(--tela)) 84px;
+}
+@media (min-width: 1000px) {
+  .concurso {
+    --tela: clamp(60px, 6vw, 170px);
+  }
+}
+.concurso.pleno {
+  overflow: clip;
+  align-content: stretch;
+  grid-template-rows: 1fr auto;
+  gap: clamp(10px, 2vh, 24px);
+  padding-bottom: 0;
+}
+app-telon {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+app-telon svg {
+  position: absolute;
+  height: 100%;
+  max-width: none;
+}
+.focos {
+  width: 100%;
+}
+.lejos {
+  fill: color-mix(in srgb, var(--foco, #c22b78) 38%, #4a0d2b);
+}
+.cerca {
+  fill: color-mix(in srgb, var(--foco, #c22b78) 62%, #4a0d2b);
+}
+.piso {
+  fill: var(--noche, #2b0719);
+}
+.tela {
+  width: calc(var(--tela) * 2.4);
+}
+.tela.derecha {
+  right: 0;
+  transform: scaleX(-1);
+}
+
+/* Letrero con ampolletas en los cuatro bordes */
+.letrero {
+  --foquito: radial-gradient(circle, #ffd769 5px, #ffd76933 5.5px 8px, transparent 8.5px);
+  display: grid;
+  align-content: start;
+  max-width: 1700px;
+  width: 100%;
+  margin: 0 auto;
+  padding: calc(22px + clamp(10px, 1.6vh, 30px)) calc(22px + clamp(12px, 1.8vw, 36px));
+  border-radius: 30px;
+  background:
+    linear-gradient(var(--bg), var(--bg)) center / calc(100% - 44px) calc(100% - 44px) no-repeat,
+    var(--foquito) top / 34px 22px round no-repeat,
+    var(--foquito) bottom / 34px 22px round no-repeat,
+    var(--foquito) left / 22px 34px no-repeat round,
+    var(--foquito) right / 22px 34px no-repeat round,
+    var(--rojo);
+}
+@media (min-width: 760px) {
+  .pleno .columna {
+    gap: clamp(8px, 1.4vh, 18px);
+  }
+  .pleno .pasos {
+    gap: clamp(4px, 0.9vh, 14px);
+  }
+  .pleno .cancha svg {
+    max-height: 27vh;
+  }
+}
+.pleno .letrero {
+  align-content: center;
+}
+:where(.letrero) h1 {
+  font-size: clamp(30px, min(3.2vw, 6vh), 76px);
+}
+:where(.letrero) h2 {
+  font-size: clamp(20px, min(1.9vw, 3.4vh), 38px);
+}
+.concurso button:not(.suave, .tarjeta, .elegido) {
+  box-shadow: 0 5px 0 #a86f00;
+}
+.concurso button:not(.suave, .tarjeta, .elegido):active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #a86f00;
+}
+.concurso .grande {
+  font: clamp(20px, 1.9vw, 34px)/1.15 var(--h);
+}
+.concurso .pasos li::before {
+  background: var(--rojo);
+  color: #fff;
+  font:
+    700 20px/40px Figtree,
+    system-ui,
+    sans-serif;
+}
+.numero {
+  font-weight: 700;
+  margin-bottom: -10px;
+}
+.gana {
+  font-size: 1.12em;
+  font-weight: 700;
+}
+
+/* Casilla del equipo al que le falta una pulsación: la luz sube y baja de intensidad */
+.marcador .brilla {
+  position: relative;
+  z-index: 1;
+  outline: 5px solid #ffe27a;
+}
+.marcador .brilla::before,
+.marcador .brilla::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  animation: intensidad 0.8s ease-in-out infinite alternate;
+}
+.marcador .brilla::before {
+  box-shadow:
+    0 0 24px 10px #ffe27a,
+    0 0 90px 40px #ffc53d;
+}
+.marcador .brilla::after {
+  background: radial-gradient(ellipse at 50% 0, #ffe27a66, transparent 75%);
+}
+.marcador small {
+  display: block;
+  color: #fff;
+  font:
+    700 0.75em/1.3 Figtree,
+    system-ui,
+    sans-serif;
+}
+@keyframes intensidad {
+  from {
+    opacity: 0.12;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Podios */
+.concurso .marcador {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: clamp(12px, 4vw, 70px);
+}
+.concurso .marcador div {
+  flex: 0 1 460px;
+  border-top: 10px solid #ffc53d;
+  border-radius: 14px 14px 0 0;
+  padding: 10px 24px;
+  font:
+    700 clamp(18px, 2vw, 36px)/1.1 Figtree,
+    system-ui,
+    sans-serif;
+}
+.concurso .marcador .lidera {
+  padding-bottom: clamp(18px, 3.6vh, 44px);
+}
+.concurso .marcador b {
+  font: clamp(38px, 4.4vw, 88px)/1 var(--h);
+}
+.pleno > app-marcador {
+  padding-inline: 90px; /* espacio para Opciones */
+}
+
+.ajustes {
+  position: fixed;
+  z-index: 5;
+  right: 16px;
+  bottom: 16px;
+  display: grid;
+  justify-items: end;
+  gap: 10px;
+}
+.menu {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 18px;
+  background: var(--noche);
+}
+.velo {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: #2b0719cc;
+}
+.velo .letrero {
+  max-width: 620px;
+  gap: 16px;
+}
+
+/* Quién ganó */
+.pantalla-victoria {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  overflow: auto;
+  background: #4a0d2b;
+  color: #ffd769;
+  display: grid;
+  align-content: safe center;
+  justify-items: center;
+  gap: clamp(12px, 2.6vh, 34px);
+  padding: 20px calc(16px + var(--tela)) 20px;
+  text-align: center;
+  animation: abrir 0.9s ease-out both;
+}
+.pantalla-victoria h1 {
+  font-size: clamp(30px, min(4.8vw, 8.4vh), 110px);
+  text-shadow: 0 0.06em 0 var(--noche);
+  animation: saltar 0.7s 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+
+.retrato {
+  --bg: var(--noche);
+  width: auto;
+  padding: 22px;
+  animation: ladear 0.8s 0.3s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+.retrato img {
+  display: block;
+  max-height: 34vh;
+  max-width: min(100%, 900px);
+  border-radius: 10px;
+}
+.pantalla-victoria app-marcador {
+  width: 100%;
+}
+.pantalla-victoria .marcador div {
+  color: #fff;
+  text-align: left;
+}
+.pantalla-victoria .fila {
+  justify-content: center;
+}
+
+.beber {
+  gap: 20px;
+}
+.beber > button {
+  justify-self: start;
+}
+@media (max-width: 700px) {
+  .letrero {
+    border-radius: 20px;
+  }
+}
+@media (max-width: 999px) {
+  .pleno > app-marcador {
+    padding-inline: 0;
+    margin-bottom: 76px; /* deja libre el botón Opciones */
+  }
 }

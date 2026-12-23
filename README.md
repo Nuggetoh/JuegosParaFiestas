@@ -70,4 +70,4 @@ Un celular sin conexión por más de 2 minutos termina su sesión. Al volver pue
 
 Para probar sin más personas, `node servidor/simular.js` agrega tres celulares simulados que votan, eligen y presionan solos. Con Docker: `docker compose exec juegos node servidor/simular.js`.
 
-Las fuentes Lilita One, Figtree y Bangers usan la licencia SIL OFL 1.1.
+Las fuentes Lilita One, Bowlby One, Figtree y Bangers usan la licencia SIL OFL 1.1.

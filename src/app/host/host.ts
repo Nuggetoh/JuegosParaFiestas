@@ -7,6 +7,7 @@ import { mantenerDespierto } from '../comunes/despierto';
 import { Marcador } from '../comunes/marcador';
 import { Materiales } from '../comunes/materiales';
 import { Presentacion } from './presentacion';
+import { Telon } from './telon';
 import { Qr } from '../comunes/qr';
 import { fanfarria, pip } from '../comunes/sonido';
 import { Equipo, Juego, JUEGOS, LUGARES, Material, Modo } from '../modelos';
@@ -14,7 +15,17 @@ import { PartidaService } from '../partida.service';
 
 @Component({
   selector: 'app-host',
-  imports: [Beber, Cancha, Confeti, Marcador, Materiales, NgTemplateOutlet, Presentacion, Qr],
+  imports: [
+    Beber,
+    Cancha,
+    Confeti,
+    Marcador,
+    Materiales,
+    NgTemplateOutlet,
+    Presentacion,
+    Qr,
+    Telon,
+  ],
   templateUrl: './host.html',
 })
 export class Host {
@@ -22,6 +33,7 @@ export class Host {
   readonly lugares = LUGARES;
   readonly beber = signal(false);
   readonly terminar = signal<'cancelar' | 'terminarSesion' | null>(null);
+  readonly opciones = signal(false);
   readonly direccion = signal(0);
   readonly modos: [Modo, string, string][] = [
     ['azar', 'Al azar', 'La página reparte a la gente de la sala.'],
@@ -53,6 +65,10 @@ export class Host {
   readonly transcurrido = computed(() => {
     const s = Math.max(0, Math.floor((this.p.ahora() - (this.p.vista().desde ?? 0)) / 1000));
     return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  });
+  readonly numero = computed(() => {
+    const { ronda } = this.p.vista();
+    return ronda < 6 ? `Juego ${ronda + 1} de 6` : 'Desempate';
   });
   readonly campeon = computed(() => {
     const [a, b] = this.p.vista().equipos;
@@ -99,9 +115,15 @@ export class Host {
   para(m: Material) {
     return { e: 'por equipo', j: 'por persona', g: 'en total' }[m.para];
   }
-  pantallaCompleta() {
+  private pantallaCompleta() {
     if (document.fullscreenElement) document.exitFullscreen();
     else document.documentElement.requestFullscreen?.().catch(() => {});
+  }
+  elegir(opcion: 'pantalla' | 'dejar' | 'cancelar' | 'terminarSesion') {
+    this.opciones.set(false);
+    if (opcion === 'pantalla') this.pantallaCompleta();
+    else if (opcion === 'dejar') this.p.hacer('dejarHost');
+    else this.terminar.set(opcion);
   }
   confirmarTermino() {
     this.p.hacer(this.terminar()!);
