@@ -17,10 +17,14 @@ Abre la dirección que aparece en la ventana desde un televisor o una tablet y e
 
 1. Cada persona entra con un apodo único y su sexo.
 2. El HOST toca **Nueva yincana** y elige equipos al azar, a elección o de hombres contra mujeres. Son 2 equipos de 2 a 5 personas.
-3. Cada equipo vota por su líder, que escribe el nombre del equipo y elige qué celular será su botón.
-4. El HOST muestra 6 juegos al azar de los 30 y los materiales que hay que juntar.
-5. En cada juego, el HOST enseña el tutorial y da la señal. El primer equipo que cumple y presiona su botón gana el punto. Los demás celulares muestran el marcador.
-6. Si hay empate, se juega un desempate. En la siguiente yincana cada persona conserva o cambia su apodo.
+3. Cada equipo vota por su líder.
+4. En el HOST se sacan los juegos que no quieran jugar y se sortean 6. El orden es sorpresa.
+5. Aparece la lista de materiales en todos los celulares, para repartirse la búsqueda. Si algo no se consigue, el HOST cambia los juegos que lo usan.
+6. Cada líder elige nombre, color, foto y el celular que será el botón. Los juegos parten cuando ambos tocan **Comenzar**.
+7. En cada juego, el HOST enseña el tutorial y da la señal. El botón muestra el número de cada participante y en la última pulsación dice **¡VICTORIA!** Gana el primer equipo que llega. Si los equipos son desiguales, ambos presionan tantas veces como el más grande.
+8. Si hay empate, se juega un desempate. En la siguiente yincana cada persona conserva o cambia su apodo.
+
+**Terminar sesión**, en el HOST, borra apodos, fotos y puntajes. Las fotos solo existen en la memoria del servidor y nunca se escriben en el disco.
 
 Un celular sin conexión por más de 2 minutos termina su sesión. Al volver puede recuperar su lugar en la partida en curso.
 
@@ -41,4 +45,4 @@ Un celular sin conexión por más de 2 minutos termina su sesión. Al volver pue
 - `npm test` prueba las reglas de la partida.
 - `npm run servidor` y `npm run dev`, en dos ventanas, abren la página en http://localhost:4200 y la recargan con cada cambio.
 
-Las fuentes Lilita One y Figtree usan la licencia SIL OFL 1.1.
+Las fuentes Lilita One, Figtree y Bangers usan la licencia SIL OFL 1.1.

@@ -1,26 +1,26 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, effect, inject, signal } from '@angular/core';
 import { Beber } from '../beber/beber';
 import { Cancha } from '../comunes/cancha';
+import { Confeti } from '../comunes/confeti';
 import { Marcador } from '../comunes/marcador';
+import { Materiales } from '../comunes/materiales';
+import { Presentacion } from './presentacion';
 import { Qr } from '../comunes/qr';
 import { fanfarria, pip } from '../comunes/sonido';
-import { COLORES, JUEGOS, LUGARES, Material, Modo } from '../modelos';
+import { Equipo, Juego, JUEGOS, LUGARES, Material, Modo } from '../modelos';
 import { PartidaService } from '../partida.service';
-
-// Lo que se gasta se suma entre juegos; lo demás se reutiliza
-const SE_GASTA = /globo|galleta|servilleta|pan chico|papel|hoja|poroto|hilo/i;
 
 @Component({
   selector: 'app-host',
-  imports: [Beber, Cancha, Marcador, Qr],
+  imports: [Beber, Cancha, Confeti, Marcador, Materiales, NgTemplateOutlet, Presentacion, Qr],
   templateUrl: './host.html',
 })
 export class Host {
   readonly p = inject(PartidaService);
-  readonly colores = COLORES;
   readonly lugares = LUGARES;
   readonly beber = signal(false);
-  readonly terminar = signal(false);
+  readonly terminar = signal<'cancelar' | 'terminarSesion' | null>(null);
   readonly direccion = signal(0);
   readonly modos: [Modo, string, string][] = [
     ['azar', 'Al azar', 'La página reparte a la gente de la sala.'],
@@ -35,26 +35,17 @@ export class Host {
   readonly url = computed(
     () => (this.p.vista().urls[this.direccion()] ?? this.p.vista().urls[0])?.url,
   );
-  readonly elegidos = computed(() => this.p.vista().juegos.map((id) => JUEGOS.get(id)!));
-  readonly minutos = computed(() => this.elegidos().reduce((a, j) => a + j.minutos, 0));
-  readonly materiales = computed(() => {
-    const gente = this.p.vista().personas.filter((x) => x.equipo !== null).length;
-    const suma = new Map<string, Material>();
-    for (const j of this.elegidos())
-      for (const m of j.materiales) {
-        const cantidad = m.cantidad * (m.para === 'e' ? 2 : m.para === 'j' ? gente : 1);
-        const antes = suma.get(m.nombre)?.cantidad ?? 0;
-        suma.set(m.nombre, {
-          ...m,
-          cantidad: SE_GASTA.test(m.nombre) ? antes + cantidad : Math.max(antes, cantidad),
-        });
-      }
-    const lista = [...suma.values()].sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
-    return [
-      { titulo: 'En casa', lista: lista.filter((m) => m.donde === 'c') },
-      { titulo: 'En el almacén', lista: lista.filter((m) => m.donde === 'a') },
-    ];
-  });
+  readonly grupos = computed(() =>
+    Object.entries(LUGARES).map(([lugar, titulo]) => {
+      const lista = [...JUEGOS.values()].filter(
+        (j) => j.lugar === lugar && j.jugadores[0] <= this.p.vista().menor,
+      );
+      return { titulo, lista, todos: lista.some((j) => !this.fuera(j)) };
+    }),
+  );
+  readonly enSorteo = computed(() =>
+    this.grupos().reduce((a, g) => a + g.lista.filter((j) => !this.fuera(j)).length, 0),
+  );
   readonly cuenta = computed(() =>
     Math.max(1, Math.ceil(((this.p.vista().desde ?? 0) - this.p.ahora()) / 1000)),
   );
@@ -67,6 +58,11 @@ export class Host {
     return a?.puntos > b?.puntos ? 0 : 1;
   });
 
+  readonly ganador = computed(() => {
+    const v = this.p.vista();
+    return v.fase === 'final' ? this.campeon() : v.ganadores[v.ronda];
+  });
+
   constructor() {
     effect(() => {
       const paso = this.p.paso();
@@ -77,6 +73,27 @@ export class Host {
     });
   }
 
+  fuera(j: Juego) {
+    return this.p.vista().excluidos.includes(j.id);
+  }
+  excluir(lista: Juego[], sacar: boolean) {
+    this.p.hacer('excluir', { ids: lista.map((j) => j.id), sacar });
+  }
+  faltan(e: Equipo) {
+    return [
+      !e.nombre && 'nombre',
+      !e.color && 'color',
+      !e.boton && 'botón',
+      !e.foto && 'foto (opcional)',
+    ]
+      .filter(Boolean)
+      .join(', ');
+  }
+  instruccion(j: Juego) {
+    return j.relevo
+      ? `Cada participante presiona el botón al terminar su parte. Ganan cuando ${j.boton}.`
+      : `Cuando ${j.boton}, corran al botón y presionen uno por uno.`;
+  }
   para(m: Material) {
     return { e: 'por equipo', j: 'por persona', g: 'en total' }[m.para];
   }
@@ -84,8 +101,8 @@ export class Host {
     if (document.fullscreenElement) document.exitFullscreen();
     else document.documentElement.requestFullscreen?.().catch(() => {});
   }
-  cancelar() {
-    this.terminar.set(false);
-    this.p.hacer('cancelar');
+  confirmarTermino() {
+    this.p.hacer(this.terminar()!);
+    this.terminar.set(null);
   }
 }

@@ -1,32 +1,63 @@
 @let v = p.vista();
 @let yo = p.yo();
 @if (yo) {
-  @if (v.fase === 'juego' && soyBoton()) {
-    <main class="boton-final" [style.background]="colores[yo.equipo!]">
+  @if (resultado()) {
+    @if (gane()) {
+      <main class="resultado" [style.background]="p.color(yo.equipo)">
+        <app-confeti />
+        <h1>¡GANASTE!</h1>
+        <p>
+          {{
+            v.fase === 'final'
+              ? p.nombreEquipo(yo.equipo!) + ' gana la yincana'
+              : 'Punto para ' + p.nombreEquipo(yo.equipo!)
+          }}
+        </p>
+        <app-marcador />
+      </main>
+    } @else {
+      <main class="resultado perdio">
+        <p class="cara" role="img" aria-label="Cara triste">😢</p>
+        <h1>
+          {{ v.fase === 'final' ? 'Otra vez será' : 'Ganó ' + p.nombreEquipo(1 - yo.equipo!) }}
+        </h1>
+        <app-marcador />
+      </main>
+    }
+  } @else if (v.fase === 'juego' && soyBoton()) {
+    <main class="boton-final" [style.background]="p.color(yo.equipo)">
       <h1>{{ p.nombreEquipo(yo.equipo!) }}</h1>
-      <button [disabled]="p.paso() !== 'activo'" (pointerdown)="presionar()" (click)="presionar()">
-        @switch (p.paso()) {
-          @case ('tutorial') {
-            Espera
-          }
-          @case ('cuenta') {
-            {{ cuenta() }}
-          }
-          @case ('activo') {
-            ¡Listo!
-          }
-          @default {
-            {{ gane() ? '¡Punto!' : 'Esta vez no' }}
-          }
+      @switch (p.paso()) {
+        @case ('activo') {
+          <button
+            class="pulsador"
+            [class.victoria]="esUltimo()"
+            [style.--equipo]="p.color(yo.equipo)"
+            (click)="presionar()"
+          >
+            @if (esUltimo()) {
+              ¡VICTORIA!
+            } @else {
+              <small>Participante</small>{{ turno() }}
+            }
+          </button>
+          <p>
+            {{
+              esUltimo()
+                ? 'La última persona presiona para ganar.'
+                : 'Van ' + (turno() - 1) + ' de ' + v.meta + '.'
+            }}
+          </p>
         }
-      </button>
-      <p>
-        @if (p.paso() === 'activo') {
-          Presiona cuando {{ p.juego()?.boton }}.
-        } @else {
-          Deja este celular a mano, enchufado y sin bloqueo automático de pantalla.
+        @case ('cuenta') {
+          <p class="gigante">{{ cuenta() }}</p>
+          <p>Preparados</p>
         }
-      </p>
+        @default {
+          <p class="espera">El botón aparecerá cuando parta el juego</p>
+          <p>Deja este celular a mano, enchufado y sin bloqueo automático de pantalla.</p>
+        }
+      }
     </main>
   } @else {
     <main class="angosto columna">
@@ -34,7 +65,7 @@
         <b>{{ yo.apodo }}</b>
         @if (yo.equipo !== null) {
           <span
-            ><i class="punto" [style.background]="colores[yo.equipo]"></i>
+            ><i class="punto" [style.background]="p.color(yo.equipo)"></i>
             {{ p.nombreEquipo(yo.equipo) }}</span
           >
         }
@@ -52,9 +83,7 @@
         }
         @case ('final') {
           <h1>
-            {{
-              v.equipos[0].puntos > v.equipos[1].puntos ? p.nombreEquipo(0) : p.nombreEquipo(1)
-            }}
+            {{ v.equipos[0].puntos > v.equipos[1].puntos ? p.nombreEquipo(0) : p.nombreEquipo(1) }}
             gana la yincana
           </h1>
           <app-marcador />
@@ -66,7 +95,7 @@
               @let gente = p.miembros(i);
               <button
                 class="equipo-opcion"
-                [style.background]="colores[i]"
+                [style.background]="p.color(i)"
                 [disabled]="yo.equipo !== i && gente.length >= 5"
                 [attr.aria-pressed]="yo.equipo === i"
                 (click)="p.hacer('elegirEquipo', { equipo: i })"
@@ -122,6 +151,7 @@
         }
         @case ('preparar') {
           @if (soyLider()) {
+            @let e = p.miEquipo()!;
             <h1>Lideras tu equipo</h1>
             <form class="panel columna" (submit)="nombrar($event, nombre.value)">
               <label for="nombre">Nombre del equipo</label>
@@ -132,15 +162,63 @@
                   maxlength="22"
                   autocomplete="off"
                   required
-                  [value]="p.miEquipo()!.nombre"
+                  [value]="e.nombre"
                 />
-                <button>{{ p.miEquipo()!.nombre ? 'Cambiar' : 'Guardar' }}</button>
+                <button>{{ e.nombre ? 'Cambiar' : 'Guardar' }}</button>
               </div>
             </form>
+            <section class="panel columna">
+              <h2>Color del equipo</h2>
+              <div class="colores">
+                @for (c of colores; track c.valor) {
+                  <button
+                    [style.background]="c.valor"
+                    [attr.aria-label]="c.nombre"
+                    [attr.aria-pressed]="e.color === c.valor"
+                    [disabled]="rival().color === c.valor"
+                    (click)="p.hacer('colorEquipo', { color: c.valor })"
+                  >
+                    {{ e.color === c.valor ? '✓' : '' }}
+                  </button>
+                }
+              </div>
+            </section>
+            <section class="panel columna">
+              <h2>Foto del equipo</h2>
+              @if (e.foto) {
+                <img class="foto" [src]="'/api/foto/' + e.foto" alt="Foto del equipo" />
+              }
+              <label class="boton-foto">
+                {{ subiendo() ? 'Subiendo…' : e.foto ? 'Tomar otra' : 'Tomar foto' }}
+                <input
+                  type="file"
+                  accept="image/*"
+                  [disabled]="subiendo()"
+                  (change)="foto($event)"
+                />
+              </label>
+              <p>Aparecerá en el HOST cuando ganen. Se borra al terminar la yincana o la sesión.</p>
+            </section>
             <ng-container [ngTemplateOutlet]="elegirBoton" />
-            @if (p.miEquipo()!.nombre && p.miEquipo()!.boton) {
-              <p><b>Todo listo.</b> El HOST puede comenzar.</p>
-            }
+            <button
+              class="grande"
+              [class.suave]="e.comenzar"
+              [disabled]="!e.nombre || !e.color || !e.boton"
+              (click)="p.hacer('comenzar')"
+            >
+              {{ e.comenzar ? 'Listo. Tocar para cancelar' : 'Comenzar' }}
+            </button>
+            <p>
+              @if (e.comenzar) {
+                Falta que {{ p.nombreEquipo(1 - yo.equipo!) }} toque Comenzar.
+              } @else if (!e.nombre || !e.color || !e.boton) {
+                Primero elige el nombre, el color y el botón.
+              } @else {
+                Los juegos parten cuando ambos líderes toquen Comenzar.{{
+                  e.foto ? '' : ' Aún no tienen foto.'
+                }}
+              }
+            </p>
           } @else if (soyBoton()) {
             <h1>Este celular será el botón</h1>
             <p>
@@ -157,6 +235,11 @@
               }
             </p>
           }
+          <app-materiales />
+        }
+        @case ('juegos') {
+          <h1>El HOST prepara el sorteo de juegos</h1>
+          <p>Miren la pantalla principal y digan qué juegos quieren sacar.</p>
         }
         @default {
           @if (cambiando()) {

@@ -1,6 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { Afiche } from '../comunes/afiche';
-import { COLORES } from '../modelos';
 import { PartidaService } from '../partida.service';
 import { DatosPersona } from './datos-persona';
 
@@ -21,7 +20,7 @@ import { DatosPersona } from './datos-persona';
             @for (x of ausentes(); track x.id) {
               <button (click)="p.hacer('volver', { id: x.id })">
                 @if (x.equipo !== null) {
-                  <i class="punto" [style.background]="colores[x.equipo]"></i>
+                  <i class="punto" [style.background]="p.color(x.equipo)"></i>
                 }
                 Volver como {{ x.apodo }}
               </button>
@@ -56,7 +55,6 @@ import { DatosPersona } from './datos-persona';
 })
 export class Entrada {
   readonly p = inject(PartidaService);
-  readonly colores = COLORES;
   readonly ausentes = computed(() => this.p.vista().personas.filter((x) => !x.conectado));
   readonly chica = signal(Math.min(innerWidth, innerHeight) < 600);
 }

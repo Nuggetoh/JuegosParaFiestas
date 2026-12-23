@@ -7,8 +7,8 @@ type Pieza = (x: number, y: number, a: number, b: number) => string;
 const persona = (x: number, y: number, c: string) =>
   `<ellipse cx="${x}" cy="${y}" rx="9" ry="13" fill="${c}"/><circle cx="${x + 1}" cy="${y}" r="7" fill="#7a4a30"/><path d="M${x + 1} ${y - 7}a7 7 0 0 0 0 14z" fill="#36101a"/>`;
 const PIEZA: Record<string, Pieza> = {
-  p: (x, y) => persona(x, y, '#e23b2e'),
-  q: (x, y) => persona(x, y, '#1f6fd6'),
+  p: (x, y) => persona(x, y, 'var(--equipo-a, #d92f23)'),
+  q: (x, y) => persona(x, y, 'var(--equipo-b, #1f6fd6)'),
   n: (x, y) => persona(x, y, '#e0a100'),
   l: (x) =>
     `<path d="M${x} 10V122" stroke="currentColor" stroke-width="3" stroke-dasharray="7 6"/>`,

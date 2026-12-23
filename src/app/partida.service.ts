@@ -1,5 +1,5 @@
 import { Injectable, computed, signal } from '@angular/core';
-import { JUEGOS, Vista } from './modelos';
+import { COLORES, JUEGOS, Vista } from './modelos';
 
 const VACIA: Vista = {
   fase: 'sala',
@@ -9,12 +9,17 @@ const VACIA: Vista = {
   hostConectado: false,
   personas: [],
   equipos: [],
-  juegos: [],
+  excluidos: [],
+  menor: 0,
+  meta: 0,
+  materiales: [],
+  minutos: 0,
+  juego: null,
+  totalJuegos: 0,
   ronda: 0,
   paso: 'tutorial',
   desde: null,
   ganadores: [],
-  listos: false,
   ahora: Date.now(),
   urls: [],
 };
@@ -45,7 +50,7 @@ export class PartidaService {
     const e = this.yo()?.equipo;
     return e == null ? undefined : this.vista().equipos[e];
   });
-  readonly juego = computed(() => JUEGOS.get(this.vista().juegos[this.vista().ronda]));
+  readonly juego = computed(() => JUEGOS.get(this.vista().juego ?? ''));
   /** El servidor pasa de cuenta a activo cuando alguien presiona; la pantalla lo hace por hora. */
   readonly paso = computed(() => {
     const v = this.vista();
@@ -73,6 +78,14 @@ export class PartidaService {
     if (v.modo === 'mixto') return i ? 'Hombres' : 'Mujeres';
     return i ? 'Equipo azul' : 'Equipo rojo';
   }
+  /** Color elegido por el líder. Antes de elegir, rojo o azul según cuál esté libre. */
+  color(i: number | null): string {
+    if (i === null) return 'transparent';
+    const e = this.vista().equipos;
+    if (e[i]?.color) return e[i].color;
+    const propio = COLORES[i].valor;
+    return e[1 - i]?.color === propio ? COLORES[1 - i].valor : propio;
+  }
   miembros(i: number | null) {
     return this.vista().personas.filter((p) => p.equipo === i);
   }
@@ -88,6 +101,22 @@ export class PartidaService {
       return !error;
     } catch {
       this.avisar('Se perdió la conexión con la fiesta.');
+      return false;
+    }
+  }
+
+  async subirFoto(imagen: Blob): Promise<boolean> {
+    try {
+      const r = await fetch('/api/foto', {
+        method: 'POST',
+        headers: { 'Content-Type': 'image/jpeg', 'X-Ficha': this.ficha },
+        body: imagen,
+      });
+      const { error } = await r.json();
+      if (error) this.avisar(error);
+      return !error;
+    } catch {
+      this.avisar('No se pudo subir la foto. Intenta otra vez.');
       return false;
     }
   }

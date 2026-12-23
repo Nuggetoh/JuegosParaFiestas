@@ -16,6 +16,7 @@ const TIPOS = {
   '.txt': 'text/plain; charset=utf-8',
 };
 const LATIDO = 5_000; // el servidor avisa que sigue vivo
+const FOTO_MAX = 2_000_000;
 const SILENCIO = 25_000; // sin latidos del celular, se considera desconectado
 
 if (!fs.existsSync(path.join(WEB, 'index.html'))) {
@@ -70,26 +71,23 @@ function json(res, codigo, cuerpo) {
   });
   res.end(JSON.stringify(cuerpo));
 }
-function leer(req) {
+function leer(req, maximo) {
   return new Promise((ok, mal) => {
-    let s = '';
+    const partes = [];
+    let largo = 0;
     req.on('data', (d) => {
-      s += d;
-      if (s.length > 4000) {
+      partes.push(d);
+      if ((largo += d.length) > maximo) {
         mal(new Error('Demasiado largo'));
         req.destroy();
       }
     });
-    req.on('end', () => {
-      try {
-        ok(JSON.parse(s));
-      } catch (e) {
-        mal(e);
-      }
-    });
+    req.on('end', () => ok(Buffer.concat(partes)));
     req.on('error', mal);
   });
 }
+const origenValido = (req) =>
+  !req.headers.origin || req.headers.origin === `http://${req.headers.host}`;
 const fichaValida = (f) => typeof f === 'string' && /^[a-f0-9]{40}$/.test(f);
 // Solo se atiende por IP, localhost o el nombre del equipo, para que otra web no dé órdenes
 function hostValido(h) {
@@ -126,15 +124,36 @@ const servidor = http.createServer(async (req, res) => {
     return avisar();
   }
 
+  if (req.method === 'POST' && url.pathname === '/api/foto') {
+    if (!origenValido(req)) return json(res, 403, { error: 'Origen no permitido.' });
+    if (req.headers['content-type'] !== 'image/jpeg')
+      return json(res, 415, { error: 'La foto debe ser JPEG.' });
+    let imagen;
+    try {
+      imagen = await leer(req, FOTO_MAX);
+    } catch {
+      if (!res.destroyed) json(res, 400, { error: 'La foto es muy pesada.' });
+      return;
+    }
+    const error = partida.ponerFoto(req.headers['x-ficha'], imagen);
+    if (error) return json(res, 400, { error });
+    avisar();
+    return json(res, 200, {});
+  }
+  if (req.method === 'GET' && url.pathname.startsWith('/api/foto/')) {
+    const foto = partida.fotos.get(url.pathname.slice(10));
+    if (!foto) return json(res, 404, { error: 'No encontrado.' });
+    res.writeHead(200, { 'Content-Type': 'image/jpeg', 'Cache-Control': 'no-store' });
+    return res.end(foto);
+  }
+
   if (req.method === 'POST' && ['/api/accion', '/api/latido'].includes(url.pathname)) {
-    const origen = req.headers.origin;
-    if (origen && origen !== `http://${req.headers.host}`)
-      return json(res, 403, { error: 'Origen no permitido.' });
+    if (!origenValido(req)) return json(res, 403, { error: 'Origen no permitido.' });
     if (!/^application\/json/.test(req.headers['content-type'] || ''))
       return json(res, 415, { error: 'Formato no válido.' });
     let cuerpo;
     try {
-      cuerpo = await leer(req);
+      cuerpo = JSON.parse(await leer(req, 4000));
     } catch {
       if (!res.destroyed) json(res, 400, { error: 'Datos no válidos.' });
       return;

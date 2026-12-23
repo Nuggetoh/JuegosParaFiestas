@@ -14,8 +14,7 @@
             @if (mesa().carta !== null) {
               @let n = naipe(mesa().carta!);
               <div class="naipe" [class.rojo]="n.rojo">
-                <small>{{ n.valor }}</small
-                >{{ n.palo }}
+                <small>{{ n.valor }}</small>{{ n.palo }}
               </div>
             }
             @if (explotada()) {

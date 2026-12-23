@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { Partida, GRACIA, CUENTA } = require('./partida');
+const { Partida, COLORES, GRACIA, CUENTA, PAUSA } = require('./partida');
 
 let reloj = 0;
 function sala(n) {
@@ -21,19 +21,34 @@ function preparar(p) {
   assert.equal(host(p, 'confirmarEquipos'), undefined);
   for (const x of p.personas.filter((x) => x.equipo != null))
     p.aplicar(x.ficha, { tipo: 'votar', id: p.miembros(x.equipo)[0].id });
+  assert.equal(p.fase, 'juegos');
+  assert.equal(host(p, 'sortearJuegos'), undefined);
   assert.equal(p.fase, 'preparar');
   p.equipos.forEach((e, i) => {
     const f = p.porId(e.lider).ficha;
     assert.equal(p.aplicar(f, { tipo: 'nombreEquipo', nombre: 'Equipo ' + i }), undefined);
     assert.equal(p.aplicar(f, { tipo: 'elegirBoton', id: p.miembros(i)[1].id }), undefined);
+    assert.equal(p.aplicar(f, { tipo: 'colorEquipo', color: COLORES[i + 2] }), undefined);
   });
 }
-const presionar = (p, e) =>
-  p.aplicar(p.porId(p.equipos[e].boton).ficha, { tipo: 'presionar', ronda: p.ronda });
+const lider = (p, e) => p.porId(p.equipos[e].lider).ficha;
+function comenzar(p) {
+  for (const e of [0, 1]) assert.equal(p.aplicar(lider(p, e), { tipo: 'comenzar' }), undefined);
+  assert.deepEqual([p.fase, p.paso], ['juego', 'intro']);
+  host(p, 'finIntro');
+}
+const presionar = (p, e, n = p.pulsos[e] + 1) =>
+  p.aplicar(p.porId(p.equipos[e].boton).ficha, { tipo: 'presionar', ronda: p.ronda, n });
+function completar(p, e) {
+  for (let i = 0; i < p.meta; i++) {
+    presionar(p, e);
+    reloj += PAUSA;
+  }
+}
 function jugar(p, e) {
   host(p, 'empezarJuego');
   reloj += CUENTA;
-  presionar(p, e);
+  completar(p, e);
   assert.equal(p.ganadores[p.ronda], e);
   host(p, 'siguiente');
 }
@@ -71,11 +86,57 @@ test('cada persona elige equipo y el sexto no entra', () => {
   assert.match(host(p, 'confirmarEquipos'), /al menos 2/);
 });
 
-test('no se puede comenzar sin nombre y botón de ambos equipos', () => {
+test('comenzar necesita equipo completo y el visto bueno de ambos líderes', () => {
   const p = sala(4);
   preparar(p);
-  p.equipos[1].nombre = '';
-  assert.match(host(p, 'comenzar'), /Falta/);
+  p.equipos[1].color = null;
+  assert.match(p.aplicar(lider(p, 1), { tipo: 'comenzar' }), /Falta/);
+  assert.match(
+    p.aplicar(lider(p, 1), { tipo: 'colorEquipo', color: p.equipos[0].color }),
+    /ya eligió/,
+  );
+  p.aplicar(lider(p, 0), { tipo: 'comenzar' });
+  assert.equal(p.fase, 'preparar');
+});
+
+test('los juegos sacados no salen en el sorteo y el orden no se revela', () => {
+  const p = sala(4);
+  host(p, 'nueva');
+  host(p, 'modo', { modo: 'azar' });
+  host(p, 'confirmarEquipos');
+  host(p, 'cerrarVotacion', { equipo: 0 });
+  host(p, 'cerrarVotacion', { equipo: 1 });
+  const ids = require('../compartido/yincana.json').map((j) => j.id);
+  host(p, 'excluir', { ids, sacar: true });
+  assert.match(host(p, 'sortearJuegos'), /al menos 6/);
+  const quedan = ids.slice(0, 7);
+  host(p, 'excluir', { ids: quedan, sacar: false });
+  assert.ok(p.sortearJuegos(30).every((id) => quedan.includes(id)));
+  assert.equal(p.vista('host').juego, null);
+});
+
+test('un material se reparte entre todos y, si falta, cambia los juegos que lo usan', () => {
+  const p = sala(4);
+  preparar(p);
+  const m = p.listaMateriales()[0].nombre;
+  p.aplicar('f0', { tipo: 'material', nombre: m, estado: 'busca' });
+  assert.equal(p.vista('f1').materiales[0].quien, 'P0');
+  assert.equal(host(p, 'sinMaterial', { nombre: m }), undefined);
+  assert.equal(new Set(p.juegos).size, 6);
+  assert.ok(!p.listaMateriales().some((x) => x.nombre === m));
+});
+
+test('la foto la sube el líder y terminar la sesión borra todo', () => {
+  const p = sala(4);
+  preparar(p);
+  const jpg = Buffer.from([0xff, 0xd8, 0xff, 0]);
+  assert.match(p.ponerFoto(lider(p, 0), Buffer.from('<svg>')), /JPEG/);
+  assert.match(p.ponerFoto('host', jpg), /líder/);
+  assert.equal(p.ponerFoto(lider(p, 0), jpg), undefined);
+  assert.equal(p.fotos.size, 1);
+  host(p, 'terminarSesion');
+  assert.deepEqual([p.fotos.size, p.personas.length, p.equipos.length], [0, 0, 0]);
+  assert.equal(p.vista('host').rol, 'host');
 });
 
 test('el líder solo elige celulares de su equipo', () => {
@@ -85,28 +146,34 @@ test('el líder solo elige celulares de su equipo', () => {
   assert.match(p.aplicar(f, { tipo: 'elegirBoton', id: p.miembros(1)[0].id }), /tu equipo/);
 });
 
-test('el botón no cuenta antes de la señal y solo gana el primero', () => {
-  const p = sala(4);
+test('cada participante presiona una vez y gana el primer equipo que completa', () => {
+  const p = sala(5); // un equipo de 3 y otro de 2: ambos presionan 3 veces
   preparar(p);
-  assert.equal(p.juegos.length, 6);
   assert.equal(new Set(p.juegos).size, 6);
-  host(p, 'comenzar');
+  comenzar(p);
+  assert.equal(p.meta, 3);
   presionar(p, 0);
   host(p, 'empezarJuego');
   presionar(p, 0);
-  assert.equal(p.paso, 'cuenta');
+  assert.deepEqual([p.paso, p.pulsos], ['cuenta', [0, 0]]);
   reloj += CUENTA;
   presionar(p, 1);
-  presionar(p, 0);
-  assert.deepEqual(p.ganadores, [1]);
+  presionar(p, 1); // doble toque: muy seguido
+  reloj += PAUSA;
+  presionar(p, 1, 1); // aviso repetido del primer toque
+  assert.deepEqual(p.pulsos, [0, 1]);
+  completar(p, 0);
+  assert.deepEqual(p.ganadores, [0]);
+  completar(p, 1);
+  assert.deepEqual([p.ganadores, p.pulsos], [[0], [3, 1]]);
   host(p, 'repetir');
-  assert.deepEqual([p.paso, p.ganadores.length], ['tutorial', 0]);
+  assert.deepEqual([p.paso, p.ganadores.length, p.pulsos], ['tutorial', 0, [0, 0]]);
 });
 
 test('seis juegos terminan la yincana y un empate agrega un desempate', () => {
   const p = sala(4);
   preparar(p);
-  host(p, 'comenzar');
+  comenzar(p);
   for (const e of [0, 1, 0, 1, 0, 1]) jugar(p, e);
   assert.deepEqual([p.fase, p.juegos.length, p.ronda], ['juego', 7, 6]);
   jugar(p, 1);
@@ -119,7 +186,7 @@ test('seis juegos terminan la yincana y un empate agrega un desempate', () => {
 test('quien pierde la conexión puede volver a su lugar en la partida', () => {
   const p = sala(4);
   preparar(p);
-  host(p, 'comenzar');
+  comenzar(p);
   const x = p.miembros(0)[1];
   const vieja = x.ficha;
   assert.match(p.aplicar('nueva', { tipo: 'volver', id: x.id }), /sigue conectada/);

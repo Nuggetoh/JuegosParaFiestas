@@ -24,7 +24,8 @@
     ],
     "boton": "todo el equipo haya hecho el recorrido",
     "cuidado": "Juega en pasto o arena. En cemento las caídas duelen.",
-    "cancha": "l50;p30,45;p14,45;s95,45;a115,45,225,45;c250,45;q30,105;q14,105;s80,105;a100,105,225,105;c250,105;t50,142,Salida;t250,142,Vuelta"
+    "cancha": "l50;p30,45;p14,45;s95,45;a115,45,225,45;c250,45;q30,105;q14,105;s80,105;a100,105,225,105;c250,105;t50,142,Salida;t250,142,Vuelta",
+    "relevo": true
   },
   {
     "id": "tres-pies",
@@ -51,7 +52,8 @@
     ],
     "boton": "todas sus parejas hayan ido y vuelto",
     "cuidado": "El nudo va firme, pero tiene que poder soltarse de un tirón.",
-    "cancha": "l50;p80,40;p94,40;a112,40,225,40;c250,40;q70,105;q84,105;a102,105,225,105;c250,105;t50,142,Salida;t250,142,Vuelta"
+    "cancha": "l50;p80,40;p94,40;a112,40,225,40;c250,40;q70,105;q84,105;a102,105,225,105;c250,105;t50,142,Salida;t250,142,Vuelta",
+    "relevo": true
   },
   {
     "id": "huevo",
@@ -78,7 +80,8 @@
     ],
     "boton": "todo el equipo haya completado el relevo con el huevo",
     "cuidado": "No compartan cucharas. Camina rápido, pero no corras con la cuchara en la boca.",
-    "cancha": "l50;p75,45;o93,40;a108,45,225,45;c250,45;q75,105;o93,100;a108,105,225,105;c250,105;t50,142,Salida;t250,142,Vuelta"
+    "cancha": "l50;p75,45;o93,40;a108,45,225,45;c250,45;q75,105;o93,100;a108,105,225,105;c250,105;t50,142,Salida;t250,142,Vuelta",
+    "relevo": true
   },
   {
     "id": "cuerda",
@@ -105,7 +108,8 @@
     ],
     "boton": "hayan ganado dos rondas",
     "cuidado": "Nadie se enrolla la cuerda en la mano ni en la cintura. Eso causa lesiones graves.",
-    "cancha": "r40,75,280,75;p50,75;p75,75;p100,75;q220,75;q245,75;q270,75;l130;l190;f160,75;t160,142,El pañuelo decide"
+    "cancha": "r40,75,280,75;p50,75;p75,75;p100,75;q220,75;q245,75;q270,75;l130;l190;f160,75;t160,142,El pañuelo decide",
+    "relevo": false
   },
   {
     "id": "globos-agua",
@@ -127,7 +131,8 @@
     ],
     "boton": "lleguen a diez pases seguidos",
     "cuidado": "Recojan los restos de globo al terminar, sobre todo si hay mascotas o niños.",
-    "cancha": "p90,40;p230,40;g160,25;a108,38,212,38;q90,105;q230,105;g160,90;a108,103,212,103;t160,142,Diez pases seguidos"
+    "cancha": "p90,40;p230,40;g160,25;a108,38,212,38;q90,105;q230,105;g160,90;a108,103,212,103;t160,142,Diez pases seguidos",
+    "relevo": false
   },
   {
     "id": "esponja",
@@ -155,7 +160,8 @@
     ],
     "boton": "el agua llegue a la marca",
     "cuidado": "El suelo queda resbaladizo: mejor pasto y zapatillas.",
-    "cancha": "b40,45;p68,45;a90,45,235,45;v262,45;b40,105;q68,105;a90,105,235,105;v262,105;t40,142,Agua;t262,142,Botella"
+    "cancha": "b40,45;p68,45;a90,45,235,45;v262,45;b40,105;q68,105;a90,105,235,105;v262,105;t40,142,Agua;t262,142,Botella",
+    "relevo": false
   },
   {
     "id": "limbo",
@@ -176,7 +182,8 @@
     ],
     "boton": "todo el equipo haya pasado las tres alturas",
     "cuidado": "Quien tenga molestias de espalda puede sostener el palo.",
-    "cancha": "k105,45,14,34;k175,45,14,34;r105,45,175,45;p45,45;a62,45,92,45;k105,105,14,34;k175,105,14,34;r105,105,175,105;q45,105;a62,105,92,105;t140,142,Tres alturas"
+    "cancha": "k105,45,14,34;k175,45,14,34;r105,45,175,45;p45,45;a62,45,92,45;k105,105,14,34;k175,105,14,34;r105,105,175,105;q45,105;a62,105,92,105;t140,142,Tres alturas",
+    "relevo": false
   },
   {
     "id": "aro",
@@ -201,7 +208,8 @@
     ],
     "boton": "el aro haya ido y vuelto",
     "cuidado": "Hagan el círculo grande, de un metro de ancho. Nunca lo dejen alrededor del cuello.",
-    "cancha": "r60,45,260,45;h60,45;p60,45;p110,45;p160,45;p210,45;p260,45;a80,20,240,20;r60,105,260,105;h160,105;q60,105;q110,105;q160,105;q210,105;q260,105;t160,142,Sin soltarse las manos"
+    "cancha": "r60,45,260,45;h60,45;p60,45;p110,45;p160,45;p210,45;p260,45;a80,20,240,20;r60,105,260,105;h160,105;q60,105;q110,105;q160,105;q210,105;q260,105;t160,142,Sin soltarse las manos",
+    "relevo": false
   },
   {
     "id": "ciegas",
@@ -223,7 +231,8 @@
     ],
     "boton": "todo el equipo haya cruzado con los ojos vendados",
     "cuidado": "Usa solo objetos blandos y camina. Una persona acompaña al lado para evitar golpes.",
-    "cancha": "l45;m275;p65,75;k110,50;k130,105;k170,75;k210,40;k225,110;a80,75,95,80;p295,40;p295,75;p295,110;t45,142,Salida;t275,142,Meta"
+    "cancha": "l45;m275;p65,75;k110,50;k130,105;k170,75;k210,40;k225,110;a80,75,95,80;p295,40;p295,75;p295,110;t45,142,Salida;t275,142,Meta",
+    "relevo": true
   },
   {
     "id": "torre",
@@ -244,7 +253,8 @@
     ],
     "boton": "los 15 vasos estén otra vez apilados",
     "cuidado": "Si la pirámide se cae, se empieza de nuevo.",
-    "cancha": "v80,110;v105,110;v130,110;v92,85;v117,85;v105,60;v205,110;v230,110;v255,110;v217,85;v242,85;v230,60;t160,142,Base de cinco vasos"
+    "cancha": "v80,110;v105,110;v130,110;v92,85;v117,85;v105,60;v205,110;v230,110;v255,110;v217,85;v242,85;v230,60;t160,142,Base de cinco vasos",
+    "relevo": false
   },
   {
     "id": "momia",
@@ -264,7 +274,8 @@
     ],
     "boton": "la momia dé sus tres pasos",
     "cuidado": "No cubran la boca, la nariz ni los ojos. Lejos de velas y parrillas.",
-    "cancha": "p100,75;p75,50;p75,100;p125,50;p125,100;h100,75;q220,75;q195,50;q195,100;q245,50;q245,100;h220,75;t160,142,Un rollo por momia"
+    "cancha": "p100,75;p75,50;p75,100;p125,50;p125,100;h100,75;q220,75;q195,50;q195,100;q245,50;q245,100;h220,75;t160,142,Un rollo por momia",
+    "relevo": false
   },
   {
     "id": "galleta",
@@ -286,7 +297,8 @@
     ],
     "boton": "cada integrante se haya comido su galleta",
     "cuidado": "Pregunta antes por alergias. Mastica sentado y sin hablar.",
-    "cancha": "n100,75;p100,75;o100,58;q220,75;n220,75;q220,75;o220,58;t160,142,De la frente a la boca"
+    "cancha": "n100,75;p100,75;o100,58;q220,75;n220,75;q220,75;o220,58;t160,142,De la frente a la boca",
+    "relevo": true
   },
   {
     "id": "papel",
@@ -309,7 +321,8 @@
     ],
     "boton": "no les queden vasos",
     "cuidado": "Quien recoge espera a que nadie esté lanzando.",
-    "cancha": "l60;p35,45;o75,45;a88,45,200,45;v222,33;v242,33;v262,33;v222,57;v242,57;v262,57;q35,105;o75,105;a88,105,200,105;v222,93;v242,93;v262,93;v222,117;v242,117;v262,117;t60,142,Línea"
+    "cancha": "l60;p35,45;o75,45;a88,45,200,45;v222,33;v242,33;v262,33;v222,57;v242,57;v262,57;q35,105;o75,105;a88,105,200,105;v222,93;v242,93;v262,93;v222,117;v242,117;v262,117;t60,142,Línea",
+    "relevo": false
   },
   {
     "id": "carretilla",
@@ -335,7 +348,8 @@
     ],
     "boton": "todas sus parejas hayan ido y vuelto",
     "cuidado": "Solo en pasto y sin piedras. Distancia corta: 6 metros bastan.",
-    "cancha": "l50;p75,45;p100,45;r75,45,100,45;a118,45,225,45;c250,45;q75,105;q100,105;r75,105,100,105;a118,105,225,105;c250,105;t50,142,Salida;t250,142,Cambio"
+    "cancha": "l50;p75,45;p100,45;r75,45,100,45;a118,45,225,45;c250,45;q75,105;q100,105;r75,105,100,105;a118,105,225,105;c250,105;t50,142,Salida;t250,142,Cambio",
+    "relevo": true
   },
   {
     "id": "oruga",
@@ -356,7 +370,8 @@
     ],
     "boton": "la oruga completa haya cruzado la meta",
     "cuidado": "Pasos cortos y una sola persona marcando el ritmo.",
-    "cancha": "l35;p60,45;g77,45;p94,45;g111,45;p128,45;a145,45,255,45;q60,105;g77,105;q94,105;g111,105;q128,105;a145,105,255,105;m280;t35,142,Salida;t280,142,Meta"
+    "cancha": "l35;p60,45;g77,45;p94,45;g111,45;p128,45;a145,45,255,45;q60,105;g77,105;q94,105;g111,105;q128,105;a145,105,255,105;m280;t35,142,Salida;t280,142,Meta",
+    "relevo": false
   },
   {
     "id": "espalda",
@@ -383,7 +398,8 @@
     ],
     "boton": "tengan tres dibujos aprobados",
     "cuidado": "Avisa que habrá contacto en la espalda y deja que cada quien decida si participa.",
-    "cancha": "k50,45;p80,45;p120,45;p160,45;p200,45;a200,22,90,22;k50,105;q80,105;q120,105;q160,105;q200,105;k250,75;t50,142,Papel;t250,142,Tarjeta"
+    "cancha": "k50,45;p80,45;p120,45;p160,45;p200,45;a200,22,90,22;k50,105;q80,105;q120,105;q160,105;q200,105;k250,75;t50,142,Papel;t250,142,Tarjeta",
+    "relevo": false
   },
   {
     "id": "mimica",
@@ -391,7 +407,7 @@
     "lugar": "interior",
     "minutos": 15,
     "jugadores": [2, 5],
-    "resumen": "Adivinar todas las palabras posibles en un minuto.",
+    "resumen": "Adivinar ocho palabras actuadas sin hablar.",
     "materiales": [
       { "nombre": "Papelito con una palabra", "cantidad": 30, "para": "g", "donde": "c" },
       { "nombre": "Bolsa, gorro o tazón", "cantidad": 1, "para": "e", "donde": "c" }
@@ -404,7 +420,8 @@
     ],
     "boton": "hayan adivinado ocho palabras",
     "cuidado": "Eviten imitar a personas presentes si no les hace gracia.",
-    "cancha": "b160,40;p80,45;p60,75;p90,85;a128,60,102,58;q240,45;q260,75;q230,85;a192,60,218,58;t160,142,Ocho palabras"
+    "cancha": "b160,40;p80,45;p60,75;p90,85;a128,60,102,58;q240,45;q260,75;q230,85;a192,60,218,58;t160,142,Ocho palabras",
+    "relevo": false
   },
   {
     "id": "tararear",
@@ -429,7 +446,8 @@
     ],
     "boton": "hayan reconocido cinco canciones",
     "cuidado": "Elige canciones que conozcan todas las edades presentes.",
-    "cancha": "k100,40;p70,75;p50,100;p100,100;k220,40;q250,75;q220,100;q270,100;t160,142,Cinco canciones"
+    "cancha": "k100,40;p70,75;p50,100;p100,100;k220,40;q250,75;q220,100;q270,100;t160,142,Cinco canciones",
+    "relevo": false
   },
   {
     "id": "tesoro",
@@ -456,7 +474,8 @@
     ],
     "boton": "vuelvan todos con las ocho fotos",
     "cuidado": "No entren a propiedades ajenas ni fotografíen a desconocidos.",
-    "cancha": "p160,65;p145,85;p175,85;k50,35;k265,40;k55,115;k265,115;a140,65,75,42;a180,65,240,45;a140,95,80,112;a180,95,240,112;t160,142,Todo el equipo junto"
+    "cancha": "p160,65;p145,85;p175,85;k50,35;k265,40;k55,115;k265,115;a140,65,75,42;a180,65,240,45;a140,95,80,112;a180,95,240,112;t160,142,Todo el equipo junto",
+    "relevo": false
   },
   {
     "id": "nudo",
@@ -474,7 +493,8 @@
     ],
     "boton": "queden en círculo sin haberse soltado",
     "cuidado": "Con pocas personas puede quedar un nudo imposible: suelten una mano y sigan. Nada de tirones.",
-    "cancha": "r70,50,130,100;r130,50,70,100;r100,35,130,100;r100,35,70,100;r70,50,130,50;p100,35;p130,50;p70,50;p130,100;p70,100;a155,75,190,75;h240,75;q240,53;q262,70;q218,70;q253,95;q227,95;t160,142,Del nudo al círculo"
+    "cancha": "r70,50,130,100;r130,50,70,100;r100,35,130,100;r100,35,70,100;r70,50,130,50;p100,35;p130,50;p70,50;p130,100;p70,100;a155,75,190,75;h240,75;q240,53;q262,70;q218,70;q253,95;q227,95;t160,142,Del nudo al círculo",
+    "relevo": false
   },
   {
     "id": "pan",
@@ -497,7 +517,8 @@
     ],
     "boton": "todos se hayan comido su pan",
     "cuidado": "Pregunten por alergias y celiaquía. Nadie corre ni ríe con la boca llena.",
-    "cancha": "r40,25,280,25;r80,25,80,55;r120,25,120,55;r200,25,200,55;r240,25,240,55;o80,60;o120,60;o200,60;o240,60;p80,90;p120,90;q200,90;q240,90;t160,142,Manos atrás"
+    "cancha": "r40,25,280,25;r80,25,80,55;r120,25,120,55;r200,25,200,55;r240,25,240,55;o80,60;o120,60;o200,60;o240,60;p80,90;p120,90;q200,90;q240,90;t160,142,Manos atrás",
+    "relevo": true
   },
   {
     "id": "porotos",
@@ -519,7 +540,8 @@
     ],
     "boton": "los 20 porotos estén en el otro plato",
     "cuidado": "El poroto debe ser más grande que el agujero de la bombilla. Pruébalo antes para que nadie lo aspire.",
-    "cancha": "k160,45,220,44;k160,105,220,44;o90,45;o98,40;o98,50;a115,45,200,45;h230,45;p40,45;o90,105;o98,100;o98,110;a115,105,200,105;h230,105;q40,105;t95,142,Lleno;t230,142,Vacío"
+    "cancha": "k160,45,220,44;k160,105,220,44;o90,45;o98,40;o98,50;a115,45,200,45;h230,45;p40,45;o90,105;o98,100;o98,110;a115,105,200,105;h230,105;q40,105;t95,142,Lleno;t230,142,Vacío",
+    "relevo": false
   },
   {
     "id": "islas",
@@ -540,7 +562,8 @@
     ],
     "boton": "todo el equipo esté en la otra orilla",
     "cuidado": "En baldosas el cartón resbala. Mejor pasto o cemento áspero.",
-    "cancha": "l40;k80,45;p80,45;k120,45;p120,45;k160,45;a172,20,215,20;k80,105;q80,105;k120,105;q120,105;k160,105;m280;t40,142,Orilla;t280,142,Orilla"
+    "cancha": "l40;k80,45;p80,45;k120,45;p120,45;k160,45;a172,20,215,20;k80,105;q80,105;k120,105;q120,105;k160,105;m280;t40,142,Orilla;t280,142,Orilla",
+    "relevo": false
   },
   {
     "id": "disfraz",
@@ -566,7 +589,8 @@
     ],
     "boton": "todos se hayan disfrazado y la ropa esté de vuelta en la bolsa",
     "cuidado": "Mismas prendas para todos. No se corre con el pantalón puesto.",
-    "cancha": "l50;p30,45;p70,45;a90,45,225,45;b255,45;q30,105;q70,105;a90,105,225,105;b255,105;t50,142,Salida;t255,142,Ropa"
+    "cancha": "l50;p30,45;p70,45;a90,45,225,45;b255,45;q30,105;q70,105;a90,105,225,105;b255,105;t50,142,Salida;t255,142,Ropa",
+    "relevo": true
   },
   {
     "id": "bolos",
@@ -598,7 +622,8 @@
     ],
     "boton": "hayan caído las seis botellas",
     "cuidado": "No uses botellas de vidrio.",
-    "cancha": "l65;p40,45;o82,45;a95,45,195,45;v215,45;v235,33;v235,57;v255,21;v255,45;v255,69;q40,105;o82,105;a95,105,195,105;v215,105;v235,93;v235,117;v255,82;v255,105;v255,128;t65,142,Línea"
+    "cancha": "l65;p40,45;o82,45;a95,45,195,45;v215,45;v235,33;v235,57;v255,21;v255,45;v255,69;q40,105;o82,105;a95,105,195,105;v215,105;v235,93;v235,117;v255,82;v255,105;v255,128;t65,142,Línea",
+    "relevo": false
   },
   {
     "id": "aros",
@@ -620,7 +645,8 @@
     ],
     "boton": "hayan ensartado cuatro aros",
     "cuidado": "Recojan los aros solo cuando nadie esté lanzando.",
-    "cancha": "l60;p35,45;h90,45;a115,45,145,45;v165,45;v215,45;v265,45;q35,105;h90,105;a115,105,145,105;v165,105;v215,105;v265,105;t60,142,Línea;t165,142,2 m;t265,142,4 m"
+    "cancha": "l60;p35,45;h90,45;a115,45,145,45;v165,45;v215,45;v265,45;q35,105;h90,105;a115,105,145,105;v165,105;v215,105;v265,105;t60,142,Línea;t165,142,2 m;t265,142,4 m",
+    "relevo": false
   },
   {
     "id": "aviones",
@@ -642,7 +668,8 @@
     ],
     "boton": "tres aviones hayan caído en su balde",
     "cuidado": "Nadie se pone delante de la línea durante los lanzamientos.",
-    "cancha": "l60;p35,45;a75,45,225,40;b255,45;q35,105;a75,105,225,100;b255,105;t60,142,Línea;t255,142,Balde"
+    "cancha": "l60;p35,45;a75,45,225,40;b255,45;q35,105;a75,105,225,100;b255,105;t60,142,Línea;t255,142,Balde",
+    "relevo": false
   },
   {
     "id": "memoria",
@@ -665,7 +692,8 @@
     ],
     "boton": "tengan quince objetos en la lista",
     "cuidado": "Repártanse la bandeja: cada persona memoriza una zona.",
-    "cancha": "k160,70,110,70;o130,55;v160,55;o190,55;g130,85;o160,85;v190,85;p60,60;p60,95;q260,60;q260,95;t160,142,Un minuto para mirar"
+    "cancha": "k160,70,110,70;o130,55;v160,55;o190,55;g130,85;o160,85;v190,85;p60,60;p60,95;q260,60;q260,95;t160,142,Un minuto para mirar",
+    "relevo": false
   },
   {
     "id": "manta",
@@ -685,7 +713,8 @@
     ],
     "boton": "estén todos parados sobre el reverso de la manta",
     "cuidado": "Quítense los zapatos. Para más dificultad, dobla la manta por la mitad.",
-    "cancha": "k90,70,100,80;p65,55;p90,75;p115,55;p75,95;p110,95;k230,70,100,80;q205,55;q230,75;q255,55;q215,95;q250,95;t160,142,Nadie pisa el suelo"
+    "cancha": "k90,70,100,80;p65,55;p90,75;p115,55;p75,95;p110,95;k230,70,100,80;q205,55;q230,75;q255,55;q215,95;q250,95;t160,142,Nadie pisa el suelo",
+    "relevo": false
   },
   {
     "id": "chorro",
@@ -713,6 +742,7 @@
     ],
     "boton": "hayan caído los seis vasos",
     "cuidado": "No apunten a la cara. Un adulto perfora las tapas.",
-    "cancha": "l70;b25,45;p50,45;a85,45,210,45;v235,30;v255,30;v235,55;v255,55;b25,105;q50,105;a85,105,210,105;v235,90;v255,90;v235,115;v255,115;t70,142,Línea de tiro"
+    "cancha": "l70;b25,45;p50,45;a85,45,210,45;v235,30;v255,30;v235,55;v255,55;b25,105;q50,105;a85,105,210,105;v235,90;v255,90;v235,115;v255,115;t70,142,Línea de tiro",
+    "relevo": false
   }
 ]

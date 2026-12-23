@@ -4,25 +4,37 @@
 } @else {
   <header class="barra">
     <b>HOST</b>
-    @if (terminar()) {
-      <span>¿Terminar esta yincana y volver a la sala?</span>
-      <button class="suave" (click)="cancelar()">Sí, terminar</button>
-      <button class="suave" (click)="terminar.set(false)">No</button>
+    @if (terminar(); as t) {
+      <span class="crece">{{
+        t === 'cancelar'
+          ? '¿Cancelar esta yincana y volver a la sala?'
+          : '¿Terminar la sesión? Se borran apodos, fotos y puntajes de todos.'
+      }}</span>
+      <button class="suave" (click)="confirmarTermino()">
+        {{ t === 'cancelar' ? 'Sí, cancelar' : 'Sí, borrar todo' }}
+      </button>
+      <button class="suave" (click)="terminar.set(null)">No</button>
     } @else {
       <span class="crece">
-        @if (v.fase === 'juego') {
+        @if (v.fase === 'juego' && v.paso !== 'intro') {
           {{ v.ronda < 6 ? 'Juego ' + (v.ronda + 1) + ' de 6' : 'Desempate' }}
         }
       </span>
       <button class="suave" (click)="pantallaCompleta()">Pantalla completa</button>
-      @if (v.fase !== 'sala') {
-        <button class="suave" (click)="terminar.set(true)">Terminar</button>
-      } @else {
+      @if (v.fase === 'sala') {
         <button class="suave" (click)="p.hacer('dejarHost')">Dejar de ser HOST</button>
+      } @else {
+        <button class="suave" (click)="terminar.set('cancelar')">Cancelar yincana</button>
       }
+      <button class="suave" (click)="terminar.set('terminarSesion')">Terminar sesión</button>
     }
   </header>
-  <main class="host" [class.pleno]="v.fase === 'juego'">
+  <main
+    class="host"
+    [style.--equipo-a]="p.color(0)"
+    [style.--equipo-b]="p.color(1)"
+    [class.pleno]="v.fase === 'juego'"
+  >
     @switch (v.fase) {
       @case ('sala') {
         <div class="dos">
@@ -101,7 +113,7 @@
           <div class="dos">
             @for (i of [0, 1]; track i) {
               <section class="equipo">
-                <h2 [style.background]="colores[i]">
+                <h2 [style.background]="p.color(i)">
                   {{ p.nombreEquipo(i) }} <span>{{ p.miembros(i).length }}/5</span>
                 </h2>
                 <ul>
@@ -149,7 +161,7 @@
           <div class="dos">
             @for (e of v.equipos; track $index) {
               <section class="equipo">
-                <h2 [style.background]="colores[$index]">{{ p.nombreEquipo($index) }}</h2>
+                <h2 [style.background]="p.color($index)">{{ p.nombreEquipo($index) }}</h2>
                 <div class="columna dentro">
                   @if (e.lider) {
                     <p class="cifra">{{ p.persona(e.lider)?.apodo }}</p>
@@ -167,13 +179,57 @@
           </div>
         </div>
       }
+      @case ('juegos') {
+        <div class="columna">
+          <h1>¿Sacamos algún juego?</h1>
+          <p>
+            Toquen los que no quieran jugar. Entre los que queden se sortean 6, y el orden será
+            sorpresa.
+          </p>
+          <div class="fila pegada">
+            <button class="grande" [disabled]="enSorteo() < 6" (click)="p.hacer('sortearJuegos')">
+              Sortear 6 de {{ enSorteo() }}
+            </button>
+            @if (enSorteo() < 6) {
+              <p>Dejen al menos 6 juegos.</p>
+            }
+          </div>
+          @for (g of grupos(); track g.titulo) {
+            <div class="fila">
+              <h2 class="crece">{{ g.titulo }}</h2>
+              <button class="suave" (click)="excluir(g.lista, g.todos)">
+                {{ g.todos ? 'Sacar todos' : 'Incluir todos' }}
+              </button>
+            </div>
+            <div class="rejilla">
+              @for (j of g.lista; track j.id) {
+                <button
+                  class="tarjeta"
+                  [class.fuera]="fuera(j)"
+                  [attr.aria-pressed]="!fuera(j)"
+                  (click)="excluir([j], !fuera(j))"
+                >
+                  <b>{{ j.nombre }}</b><span>{{ j.resumen }}</span
+                  ><small>{{ fuera(j) ? 'Fuera del sorteo' : j.minutos + ' minutos' }}</small>
+                </button>
+              }
+            </div>
+          }
+        </div>
+      }
       @case ('preparar') {
         <div class="columna">
           <h1>Junten los materiales</h1>
+          <p>
+            Ya están sorteados los 6 juegos, de unos {{ v.minutos }} minutos en total. Repártanse la
+            lista: también está en sus celulares.
+          </p>
           <div class="dos">
             @for (e of v.equipos; track $index) {
               <section class="equipo">
-                <h2 [style.background]="colores[$index]">{{ p.nombreEquipo($index) }}</h2>
+                <h2 [style.background]="p.color($index)">
+                  {{ p.nombreEquipo($index) }} <span>{{ e.comenzar ? 'Listo' : '' }}</span>
+                </h2>
                 <ul>
                   <li>
                     Líder: <b>{{ p.persona(e.lider)?.apodo }}</b>
@@ -184,66 +240,28 @@
                     }
                   </li>
                   <li>
-                    Nombre: <b>{{ e.nombre || 'falta' }}</b>
-                  </li>
-                  <li>
-                    Botón:
-                    <b>{{ e.boton ? 'celular de ' + p.persona(e.boton)?.apodo : 'falta' }}</b>
+                    @if (!e.comenzar && faltan(e); as f) {
+                      Falta: <b>{{ f }}</b> y tocar Comenzar
+                    } @else {
+                      {{ e.comenzar ? 'Tocó Comenzar' : 'Falta que toque Comenzar' }}
+                    }
                   </li>
                 </ul>
               </section>
             }
           </div>
-          <div class="fila">
-            <button class="grande" [disabled]="!v.listos" (click)="p.hacer('comenzar')">
-              Comenzar
-            </button>
-            @if (!v.listos) {
-              <p>Cada líder debe poner el nombre y elegir el botón en su celular.</p>
-            }
-          </div>
-          <div class="dos">
-            <section>
-              <h2>6 juegos, unos {{ minutos() }} minutos</h2>
-              <ol class="lista">
-                @for (j of elegidos(); track j.id) {
-                  <li>
-                    <span
-                      >{{ $index + 1 }}. {{ j.nombre }}<small>{{ lugares[j.lugar] }}</small></span
-                    >
-                    <button
-                      class="suave"
-                      [attr.aria-label]="'Cambiar ' + j.nombre"
-                      (click)="p.hacer('cambiarJuego', { id: j.id })"
-                    >
-                      Cambiar
-                    </button>
-                  </li>
-                }
-              </ol>
-            </section>
-            <section>
-              @for (g of materiales(); track g.titulo) {
-                @if (g.lista.length) {
-                  <h2>{{ g.titulo }}</h2>
-                  <ul class="lista">
-                    @for (m of g.lista; track m.nombre) {
-                      <li>
-                        <span>{{ m.nombre }}</span
-                        ><b>{{ m.cantidad }}</b>
-                      </li>
-                    }
-                  </ul>
-                }
-              }
-            </section>
-          </div>
+          <app-materiales [host]="true" />
         </div>
       }
       @case ('juego') {
         @let j = p.juego()!;
-        <app-marcador />
+        @if (p.paso() !== 'intro' && p.paso() !== 'ganado') {
+          <app-marcador />
+        }
         @switch (p.paso()) {
+          @case ('intro') {
+            <app-presentacion />
+          }
           @case ('tutorial') {
             <div class="tutorial">
               <section class="columna">
@@ -271,7 +289,7 @@
                     </li>
                   }
                 </ol>
-                <p class="gana"><b>Presionen su botón cuando</b> {{ j.boton }}.</p>
+                <p class="gana">{{ instruccion(j) }}</p>
                 <p><b>Cuidado:</b> {{ j.cuidado }}</p>
                 <button class="grande" (click)="p.hacer('empezarJuego')">Empezar juego</button>
               </section>
@@ -291,7 +309,14 @@
               </section>
               <section class="columna">
                 <p class="gigante reloj" aria-label="Tiempo transcurrido">{{ transcurrido() }}</p>
-                <p class="gana"><b>Presionen su botón cuando</b> {{ j.boton }}.</p>
+                <p class="gana">{{ instruccion(j) }}</p>
+                <div class="dos avance">
+                  @for (e of v.equipos; track $index) {
+                    <p [style.background]="p.color($index)">
+                      <b>{{ e.pulsos }} de {{ v.meta }}</b> {{ e.nombre }}
+                    </p>
+                  }
+                </div>
                 @for (e of v.equipos; track $index) {
                   @if (!p.persona(e.boton)?.conectado) {
                     <p class="panel">
@@ -313,39 +338,46 @@
             </div>
           }
           @default {
-            <div class="centro columna">
-              <h1 class="triunfo">¡Punto para {{ p.nombreEquipo(v.ganadores[v.ronda]) }}!</h1>
-              <div class="fila">
-                <button class="grande" (click)="p.hacer('siguiente')">
-                  {{
-                    v.ronda + 1 < v.juegos.length
-                      ? 'Siguiente juego'
-                      : v.equipos[0].puntos === v.equipos[1].puntos
-                        ? 'Ir al desempate'
-                        : 'Ver resultado'
-                  }}
-                </button>
-                <button class="suave" (click)="p.hacer('repetir')">Quitar punto y repetir</button>
-              </div>
-            </div>
+            <ng-container [ngTemplateOutlet]="victoria" />
           }
         }
       }
       @case ('final') {
-        <div class="centro columna">
-          <h1 class="triunfo">{{ p.nombreEquipo(campeon()) }} gana la yincana</h1>
-          <p>
-            @for (x of p.miembros(campeon()); track x.id) {
-              {{ x.apodo }}{{ $last ? '' : ', ' }}
-            }
-          </p>
-          <app-marcador />
-          <div class="fila">
-            <button class="grande" (click)="p.hacer('nueva')">Nueva yincana</button>
-            <button class="suave" (click)="beber.set(true)">Juegos para beber</button>
-          </div>
-        </div>
+        <ng-container [ngTemplateOutlet]="victoria" />
       }
     }
   </main>
 }
+
+<ng-template #victoria>
+  @let v = p.vista();
+  @let e = v.equipos[ganador()];
+  <section class="pantalla-victoria" [style.background]="p.color(ganador())">
+    <app-confeti />
+    @if (e.foto) {
+      <img [src]="'/api/foto/' + e.foto" [alt]="'Foto de ' + e.nombre" />
+    }
+    <h1>¡¡El equipo {{ e.nombre }} gana{{ v.fase === 'final' ? ' la yincana' : '' }}!!</h1>
+    <app-marcador />
+    <div class="fila">
+      @if (v.fase === 'final') {
+        <button class="grande" (click)="p.hacer('nueva')">Nueva yincana</button>
+        <button class="suave" (click)="beber.set(true)">Juegos para beber</button>
+        <button class="suave" (click)="terminar.set('terminarSesion')">
+          Terminar sesión y borrar datos
+        </button>
+      } @else {
+        <button class="grande" (click)="p.hacer('siguiente')">
+          {{
+            v.ronda + 1 < v.totalJuegos
+              ? 'Siguiente juego'
+              : v.equipos[0].puntos === v.equipos[1].puntos
+                ? 'Ir al desempate'
+                : 'Ver resultado final'
+          }}
+        </button>
+        <button class="suave" (click)="p.hacer('repetir')">Quitar punto y repetir</button>
+      }
+    </div>
+  </section>
+</ng-template>

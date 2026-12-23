@@ -7,9 +7,24 @@ const MIN_EQUIPO = 2;
 const JUEGOS_POR_YINCANA = 6;
 const GRACIA = 120_000; // tiempo sin conexión tras el que termina la sesión de un celular
 const CUENTA = 4_000; // cuenta regresiva antes de activar los botones
+const PRESENTACION = 9_000; // animación con los equipos antes del primer juego
+const PAUSA = 600; // entre dos pulsaciones del mismo botón, para no contar un doble toque
+const COLORES = [
+  '#d92f23', // rojo
+  '#1f6fd6', // azul
+  '#17834a', // verde
+  '#7d3fc0', // morado
+  '#c85200', // naranja
+  '#cf3476', // rosado
+  '#087f8c', // turquesa
+  '#2b2b33', // negro
+];
+// Lo que se gasta se suma entre juegos; lo demás se reutiliza
+const SE_GASTA = /globo|galleta|servilleta|pan chico|papel|hoja|poroto|hilo/i;
 
 const azar = (n) => crypto.randomInt(n);
 const nuevoId = () => crypto.randomBytes(5).toString('hex');
+const porJuego = (id) => JUEGOS.find((j) => j.id === id);
 const limpiar = (v, n) =>
   String(v ?? '')
     .replace(/\s+/g, ' ')
@@ -32,14 +47,19 @@ function mezclar(lista) {
 class Partida {
   constructor(reloj = Date.now) {
     this.ahora = reloj;
-    this.fase = 'sala'; // sala, modo, equipos, lider, preparar, juego, final
+    this.fase = 'sala'; // sala, modo, equipos, lider, juegos, preparar, juego, final
     this.modo = null; // azar, elegir, mixto (hombres contra mujeres)
     this.host = null; // {ficha, conectado}
     this.personas = []; // {id, ficha, apodo, sexo, equipo, conectado, visto, revisar}
     this.equipos = [];
+    this.excluidos = []; // juegos que el grupo no quiere en el sorteo
     this.juegos = [];
+    this.materiales = {}; // nombre: {estado: busca o listo, quien}
+    this.fotos = new Map(); // id: imagen JPEG
     this.ronda = 0;
-    this.paso = 'tutorial'; // tutorial, cuenta, activo, ganado
+    this.paso = 'tutorial'; // intro, tutorial, cuenta, activo, ganado
+    this.pulsos = [0, 0];
+    this.ultimoPulso = [0, 0];
     this.desde = null;
     this.ganadores = []; // equipo ganador de cada ronda
   }
@@ -55,13 +75,34 @@ class Partida {
     return this.personas.filter((p) => p.equipo === e);
   }
   get enPartida() {
-    return ['equipos', 'lider', 'preparar', 'juego', 'final'].includes(this.fase);
+    return ['equipos', 'lider', 'juegos', 'preparar', 'juego', 'final'].includes(this.fase);
   }
   puntos(e) {
     return this.ganadores.filter((g) => g === e).length;
   }
-  listos() {
-    return this.equipos.length === 2 && this.equipos.every((e) => e.nombre && e.boton);
+  completo(e) {
+    return !!(e.nombre && e.color && e.boton);
+  }
+  // Ambos equipos presionan la misma cantidad de veces: la del equipo más grande
+  get meta() {
+    return Math.max(this.miembros(0).length, this.miembros(1).length);
+  }
+  get menor() {
+    return Math.min(this.miembros(0).length, this.miembros(1).length);
+  }
+  listaMateriales() {
+    const gente = this.miembros(0).length + this.miembros(1).length;
+    const suma = new Map();
+    for (const id of this.juegos)
+      for (const m of porJuego(id).materiales) {
+        const n = m.cantidad * (m.para === 'e' ? 2 : m.para === 'j' ? gente : 1);
+        const antes = suma.get(m.nombre)?.cantidad ?? 0;
+        const cantidad = SE_GASTA.test(m.nombre) ? antes + n : Math.max(antes, n);
+        suma.set(m.nombre, { nombre: m.nombre, donde: m.donde, cantidad });
+      }
+    return [...suma.values()]
+      .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'))
+      .map((m) => ({ ...m, estado: null, quien: null, ...this.materiales[m.nombre] }));
   }
 
   // Lo que ve un aparato. Las fichas son secretas y nunca salen de aquí.
@@ -88,13 +129,23 @@ class Partida {
         votos: Object.keys(e.votos).length,
         miVoto: yo?.equipo === i ? (e.votos[yo.id] ?? null) : null,
         puntos: this.puntos(i),
+        color: e.color,
+        foto: e.foto,
+        comenzar: e.comenzar,
+        pulsos: this.pulsos[i],
       })),
-      juegos: this.juegos,
+      excluidos: this.excluidos,
+      menor: this.menor,
+      meta: this.meta,
+      materiales: this.fase === 'preparar' ? this.listaMateriales() : [],
+      minutos: this.juegos.reduce((a, id) => a + porJuego(id).minutos, 0),
+      // El orden es sorpresa: solo sale el juego actual
+      juego: this.fase === 'juego' ? this.juegos[this.ronda] : null,
+      totalJuegos: this.juegos.length,
       ronda: this.ronda,
       paso: this.paso,
       desde: this.desde,
       ganadores: this.ganadores,
-      listos: this.listos(),
     };
   }
 
@@ -141,6 +192,9 @@ class Partida {
     return !this.personas.some((p) => p !== salvo && clave(p.apodo) === clave(apodo));
   }
   limpiarYincana() {
+    this.materiales = {};
+    this.fotos.clear();
+    this.pulsos = [0, 0];
     this.equipos = [];
     this.juegos = [];
     this.ganadores = [];
@@ -170,9 +224,11 @@ class Partida {
     }
   }
   sortearJuegos(cantidad, evitar = []) {
-    const menor = Math.min(this.miembros(0).length, this.miembros(1).length);
     return mezclar(
-      JUEGOS.filter((j) => j.jugadores[0] <= menor && !evitar.includes(j.id)).map((j) => j.id),
+      JUEGOS.filter(
+        (j) =>
+          j.jugadores[0] <= this.menor && !evitar.includes(j.id) && !this.excluidos.includes(j.id),
+      ).map((j) => j.id),
     ).slice(0, cantidad);
   }
   cerrarVotacion(i) {
@@ -186,9 +242,23 @@ class Partida {
       : (conectados.length ? conectados : this.miembros(i)).map((p) => p.id);
     e.lider = candidatos[azar(candidatos.length)];
     if (this.equipos.every((x) => x.lider)) {
-      this.fase = 'preparar';
-      if (!this.juegos.length) this.juegos = this.sortearJuegos(JUEGOS_POR_YINCANA);
+      this.fase = this.juegos.length ? 'preparar' : 'juegos';
     }
+  }
+  reiniciarBotones() {
+    this.pulsos = [0, 0];
+    this.ultimoPulso = [0, 0];
+  }
+  // Guarda la foto que envía el líder. Vive en memoria y se borra con la yincana o la sesión.
+  ponerFoto(ficha, imagen) {
+    const yo = this.porFicha(ficha);
+    const e = yo && this.equipos[yo.equipo];
+    if (this.fase !== 'preparar' || !e || e.lider !== yo.id) return 'Solo el líder sube la foto.';
+    if (imagen[0] !== 0xff || imagen[1] !== 0xd8 || imagen[2] !== 0xff)
+      return 'La foto debe ser JPEG.';
+    this.fotos.delete(e.foto);
+    e.foto = nuevoId() + nuevoId();
+    this.fotos.set(e.foto, imagen);
   }
   ganar(e) {
     this.ganadores[this.ronda] = e;
@@ -276,6 +346,29 @@ const PERSONA = {
       return 'El otro equipo ya usa ese nombre.';
     e.nombre = nombre;
   },
+  colorEquipo(op, yo) {
+    const e = this.equipos[yo.equipo];
+    if (this.fase !== 'preparar' || e?.lider !== yo.id) return 'Solo el líder elige el color.';
+    if (!COLORES.includes(op.color)) return 'Elige uno de los colores.';
+    if (this.equipos.some((x) => x !== e && x.color === op.color))
+      return 'El otro equipo ya eligió ese color.';
+    e.color = op.color;
+  },
+  // Los juegos parten cuando ambos líderes tocan Comenzar
+  comenzar(op, yo) {
+    const e = this.equipos[yo.equipo];
+    if (this.fase !== 'preparar' || e?.lider !== yo.id) return 'Solo el líder puede comenzar.';
+    if (!this.completo(e)) return 'Falta el nombre, el color o el botón de tu equipo.';
+    e.comenzar = !e.comenzar;
+    if (!this.equipos.every((x) => x.comenzar)) return;
+    this.fase = 'juego';
+    this.ronda = 0;
+    this.paso = 'intro';
+    this.desde = this.ahora() + PRESENTACION;
+  },
+  material(op, yo) {
+    return marcarMaterial.call(this, op, yo.apodo);
+  },
   elegirBoton(op, yo) {
     const e = this.equipos[yo.equipo];
     const p = this.porId(op.id);
@@ -291,9 +384,23 @@ const PERSONA = {
     if (!e || e.boton !== yo.id) return 'Este celular no es el botón del equipo.';
     if (this.fase !== 'juego' || op.ronda !== this.ronda) return;
     if (this.paso === 'cuenta' && this.ahora() >= this.desde) this.paso = 'activo';
-    if (this.paso === 'activo') this.ganar(yo.equipo);
+    if (this.paso !== 'activo') return;
+    const i = yo.equipo;
+    // n es el número que mostraba el botón: descarta toques repetidos
+    if (op.n !== this.pulsos[i] + 1 || this.ahora() - this.ultimoPulso[i] < PAUSA) return;
+    this.pulsos[i]++;
+    this.ultimoPulso[i] = this.ahora();
+    if (this.pulsos[i] >= this.meta) this.ganar(i);
   },
 };
+
+function marcarMaterial(op, quien) {
+  if (this.fase !== 'preparar') return 'La lista ya se cerró.';
+  if (!this.listaMateriales().some((m) => m.nombre === op.nombre)) return;
+  if (op.estado === 'busca' || op.estado === 'listo')
+    this.materiales[op.nombre] = { estado: op.estado, quien };
+  else delete this.materiales[op.nombre];
+}
 
 const HOST = {
   dejarHost() {
@@ -305,6 +412,13 @@ const HOST = {
     this.limpiarYincana();
     if (siguiente) for (const p of this.personas) p.revisar = true;
     this.fase = 'modo';
+  },
+  // Borra apodos, fotos y puntajes. La pantalla sigue siendo el HOST.
+  terminarSesion() {
+    this.limpiarYincana();
+    this.personas = [];
+    this.excluidos = [];
+    this.fase = 'sala';
   },
   cancelar() {
     this.limpiarYincana();
@@ -323,7 +437,15 @@ const HOST = {
     if (this.fase !== 'equipos') return;
     if (this.miembros(0).length < MIN_EQUIPO || this.miembros(1).length < MIN_EQUIPO)
       return 'Cada equipo necesita al menos 2 participantes.';
-    this.equipos = [0, 1].map(() => ({ nombre: '', lider: null, boton: null, votos: {} }));
+    this.equipos = [0, 1].map(() => ({
+      nombre: '',
+      color: null,
+      foto: null,
+      lider: null,
+      boton: null,
+      comenzar: false,
+      votos: {},
+    }));
     this.fase = 'lider';
   },
   cerrarVotacion(op) {
@@ -334,36 +456,66 @@ const HOST = {
   otroLider(op) {
     const e = this.equipos[op.equipo];
     if (this.fase !== 'preparar' || !e) return;
-    Object.assign(e, { lider: null, votos: {} });
+    Object.assign(e, { lider: null, votos: {}, comenzar: false });
     this.fase = 'lider';
   },
-  cambiarJuego(op) {
-    const i = this.juegos.indexOf(op.id);
-    if (this.fase !== 'preparar' || i < 0) return;
-    const [otro] = this.sortearJuegos(1, this.juegos);
-    if (!otro) return 'No quedan más juegos para este tamaño de equipo.';
-    this.juegos[i] = otro;
+  // Saca juegos del sorteo o los vuelve a incluir
+  excluir(op) {
+    if (this.fase !== 'juegos' || !Array.isArray(op.ids)) return;
+    const ids = op.ids.filter((id) => porJuego(id));
+    this.excluidos = op.sacar
+      ? [...new Set([...this.excluidos, ...ids])]
+      : this.excluidos.filter((id) => !ids.includes(id));
   },
-  comenzar() {
+  sortearJuegos() {
+    if (this.fase !== 'juegos') return;
+    const juegos = this.sortearJuegos(JUEGOS_POR_YINCANA);
+    if (juegos.length < JUEGOS_POR_YINCANA) return 'Deja al menos 6 juegos para el sorteo.';
+    this.juegos = juegos;
+    this.fase = 'preparar';
+  },
+  material(op) {
+    return marcarMaterial.call(this, op, 'HOST');
+  },
+  // Cambia los juegos que usan un material que no se pudo conseguir
+  sinMaterial(op) {
     if (this.fase !== 'preparar') return;
-    if (!this.listos()) return 'Falta el nombre o el botón de un equipo.';
-    this.fase = 'juego';
-    this.ronda = 0;
+    const usa = (id) => porJuego(id).materiales.some((m) => m.nombre === op.nombre);
+    const quedan = this.juegos.filter((id) => !usa(id));
+    const nuevos = this.sortearJuegos(JUEGOS.length, this.juegos)
+      .filter((id) => !usa(id))
+      .slice(0, this.juegos.length - quedan.length);
+    if (quedan.length + nuevos.length < this.juegos.length)
+      return 'No quedan juegos sin ese material.';
+    this.juegos = mezclar([...quedan, ...nuevos]);
+    delete this.materiales[op.nombre];
+    for (const e of this.equipos) e.comenzar = false;
+  },
+  finIntro() {
+    if (this.fase !== 'juego' || this.paso !== 'intro') return;
     this.paso = 'tutorial';
+    this.desde = null;
   },
   empezarJuego() {
     if (this.fase !== 'juego' || this.paso !== 'tutorial') return;
+    this.reiniciarBotones();
     this.paso = 'cuenta';
     this.desde = this.ahora() + CUENTA;
   },
   // Respaldo por si un botón falla
   darPunto(op) {
-    if (this.fase !== 'juego' || this.paso === 'tutorial' || ![0, 1].includes(op.equipo)) return;
+    if (
+      this.fase !== 'juego' ||
+      !['cuenta', 'activo'].includes(this.paso) ||
+      ![0, 1].includes(op.equipo)
+    )
+      return;
     this.ganar(op.equipo);
   },
   // Vuelve al tutorial del mismo juego y quita el punto
   repetir() {
-    if (this.fase !== 'juego') return;
+    if (this.fase !== 'juego' || this.paso === 'intro') return;
+    this.reiniciarBotones();
     this.ganadores.length = this.ronda;
     this.paso = 'tutorial';
     this.desde = null;
@@ -383,4 +535,4 @@ const HOST = {
   },
 };
 
-module.exports = { Partida, GRACIA, CUENTA, JUEGOS_POR_YINCANA };
+module.exports = { Partida, COLORES, GRACIA, CUENTA, PAUSA, JUEGOS_POR_YINCANA };
