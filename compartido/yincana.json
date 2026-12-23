@@ -1,0 +1,718 @@
+[
+  {
+    "id": "sacos",
+    "nombre": "Carrera de sacos",
+    "lugar": "aire",
+    "minutos": 10,
+    "jugadores": [2, 5],
+    "resumen": "Relevo a saltos con las piernas dentro de una funda.",
+    "materiales": [
+      { "nombre": "Funda de almohada vieja", "cantidad": 1, "para": "e", "donde": "c" },
+      {
+        "nombre": "Botella o zapatilla para marcar la vuelta",
+        "cantidad": 1,
+        "para": "e",
+        "donde": "c"
+      },
+      { "nombre": "Tiza o cinta adhesiva", "cantidad": 1, "para": "g", "donde": "a" }
+    ],
+    "pasos": [
+      "Marquen la salida y pongan una botella por equipo a unos 10 metros.",
+      "La primera persona se mete en la funda y la sujeta a la altura de la cintura.",
+      "Salta hasta la botella, la rodea y vuelve saltando.",
+      "Al cruzar la línea sale de la funda y se la pasa a la siguiente."
+    ],
+    "boton": "todo el equipo haya hecho el recorrido",
+    "cuidado": "Juega en pasto o arena. En cemento las caídas duelen.",
+    "cancha": "l50;p30,45;p14,45;s95,45;a115,45,225,45;c250,45;q30,105;q14,105;s80,105;a100,105,225,105;c250,105;t50,142,Salida;t250,142,Vuelta"
+  },
+  {
+    "id": "tres-pies",
+    "nombre": "Carrera de tres pies",
+    "lugar": "aire",
+    "minutos": 10,
+    "jugadores": [2, 4],
+    "resumen": "Dos personas corren con una pierna atada a la otra.",
+    "materiales": [
+      { "nombre": "Pañuelo, bufanda o polera vieja", "cantidad": 1, "para": "e", "donde": "c" },
+      {
+        "nombre": "Botella o zapatilla para marcar la vuelta",
+        "cantidad": 1,
+        "para": "e",
+        "donde": "c"
+      },
+      { "nombre": "Tiza o cinta adhesiva", "cantidad": 1, "para": "g", "donde": "a" }
+    ],
+    "pasos": [
+      "Formen parejas dentro del equipo. Si son tres, alguien corre dos veces.",
+      "Aten el tobillo derecho de una persona con el izquierdo de la otra.",
+      "Abrácense por la cintura y corran hasta la botella y de vuelta.",
+      "Pasen el pañuelo a la pareja siguiente."
+    ],
+    "boton": "todas sus parejas hayan ido y vuelto",
+    "cuidado": "El nudo va firme, pero tiene que poder soltarse de un tirón.",
+    "cancha": "l50;p80,40;p94,40;a112,40,225,40;c250,40;q70,105;q84,105;a102,105,225,105;c250,105;t50,142,Salida;t250,142,Vuelta"
+  },
+  {
+    "id": "huevo",
+    "nombre": "El huevo en la cuchara",
+    "lugar": "aire",
+    "minutos": 10,
+    "jugadores": [2, 5],
+    "resumen": "Relevo de equilibrio con la cuchara en la boca.",
+    "materiales": [
+      { "nombre": "Cuchara sopera", "cantidad": 1, "para": "j", "donde": "c" },
+      { "nombre": "Huevo duro", "cantidad": 2, "para": "e", "donde": "a" },
+      {
+        "nombre": "Botella o zapatilla para marcar la vuelta",
+        "cantidad": 1,
+        "para": "e",
+        "donde": "c"
+      }
+    ],
+    "pasos": [
+      "Cada participante sostiene su propia cuchara con los dientes, sin usar las manos.",
+      "La primera persona lleva el huevo hasta la botella y vuelve.",
+      "Traspasa el huevo a la cuchara siguiente. Aquí sí se puede usar la mano.",
+      "Si se cae, se recoge y se sigue desde ese punto."
+    ],
+    "boton": "todo el equipo haya completado el relevo con el huevo",
+    "cuidado": "No compartan cucharas. Camina rápido, pero no corras con la cuchara en la boca.",
+    "cancha": "l50;p75,45;o93,40;a108,45,225,45;c250,45;q75,105;o93,100;a108,105,225,105;c250,105;t50,142,Salida;t250,142,Vuelta"
+  },
+  {
+    "id": "cuerda",
+    "nombre": "Tirar la cuerda",
+    "lugar": "aire",
+    "minutos": 10,
+    "jugadores": [3, 5],
+    "resumen": "El clásico duelo de fuerza, al mejor de tres.",
+    "materiales": [
+      {
+        "nombre": "Sábana vieja enrollada o cuerda gruesa",
+        "cantidad": 1,
+        "para": "g",
+        "donde": "c"
+      },
+      { "nombre": "Pañuelo para marcar el centro", "cantidad": 1, "para": "g", "donde": "c" },
+      { "nombre": "Tiza o cinta adhesiva", "cantidad": 1, "para": "g", "donde": "a" }
+    ],
+    "pasos": [
+      "Aten el pañuelo en el centro de la sábana y marquen una línea a 2 metros por cada lado.",
+      "Un equipo toma cada extremo, con la misma cantidad de personas.",
+      "A la señal, todos tiran sin soltar hasta llevar el pañuelo a su línea.",
+      "Cambien de lado después de cada ronda."
+    ],
+    "boton": "hayan ganado dos rondas",
+    "cuidado": "Nadie se enrolla la cuerda en la mano ni en la cintura. Eso causa lesiones graves.",
+    "cancha": "r40,75,280,75;p50,75;p75,75;p100,75;q220,75;q245,75;q270,75;l130;l190;f160,75;t160,142,El pañuelo decide"
+  },
+  {
+    "id": "globos-agua",
+    "nombre": "Lanza globos de agua",
+    "lugar": "agua",
+    "minutos": 15,
+    "jugadores": [2, 4],
+    "resumen": "Diez pases con un globo de agua sin que se reviente.",
+    "materiales": [
+      { "nombre": "Globo de agua", "cantidad": 8, "para": "e", "donde": "a" },
+      { "nombre": "Balde u olla grande", "cantidad": 1, "para": "e", "donde": "c" },
+      { "nombre": "Toalla", "cantidad": 2, "para": "e", "donde": "c" }
+    ],
+    "pasos": [
+      "El equipo se divide en dos filas, frente a frente, a 2 metros.",
+      "Lancen el globo de una fila a la otra y cuenten cada pase en voz alta.",
+      "Cada tres pases, ambas filas dan un paso atrás.",
+      "Si el globo se revienta, saquen otro y vuelvan a contar desde cero."
+    ],
+    "boton": "lleguen a diez pases seguidos",
+    "cuidado": "Recojan los restos de globo al terminar, sobre todo si hay mascotas o niños.",
+    "cancha": "p90,40;p230,40;g160,25;a108,38,212,38;q90,105;q230,105;g160,90;a108,103,212,103;t160,142,Diez pases seguidos"
+  },
+  {
+    "id": "esponja",
+    "nombre": "Relevo de la esponja",
+    "lugar": "agua",
+    "minutos": 10,
+    "jugadores": [3, 5],
+    "resumen": "Llenar una botella solo con el agua que carga una esponja.",
+    "materiales": [
+      { "nombre": "Esponja de cocina", "cantidad": 1, "para": "e", "donde": "a" },
+      { "nombre": "Balde u olla grande con agua", "cantidad": 1, "para": "e", "donde": "c" },
+      {
+        "nombre": "Botella plástica vacía de 1,5 litros",
+        "cantidad": 1,
+        "para": "e",
+        "donde": "c"
+      },
+      { "nombre": "Toalla", "cantidad": 2, "para": "e", "donde": "c" }
+    ],
+    "pasos": [
+      "Marquen la mitad de cada botella. Pónganla a unos 8 metros del balde con agua.",
+      "La primera persona empapa la esponja y corre hasta la botella.",
+      "La estruja dentro, vuelve y la entrega a la siguiente.",
+      "Sigan rotando hasta llegar a la marca."
+    ],
+    "boton": "el agua llegue a la marca",
+    "cuidado": "El suelo queda resbaladizo: mejor pasto y zapatillas.",
+    "cancha": "b40,45;p68,45;a90,45,235,45;v262,45;b40,105;q68,105;a90,105,235,105;v262,105;t40,142,Agua;t262,142,Botella"
+  },
+  {
+    "id": "limbo",
+    "nombre": "Limbo por equipos",
+    "lugar": "aire",
+    "minutos": 10,
+    "jugadores": [2, 5],
+    "resumen": "Todo el equipo pasa bajo un palo que baja tres veces.",
+    "materiales": [
+      { "nombre": "Palo de escoba", "cantidad": 1, "para": "e", "donde": "c" },
+      { "nombre": "Silla", "cantidad": 2, "para": "e", "donde": "c" }
+    ],
+    "pasos": [
+      "Apoyen el palo en los respaldos de dos sillas.",
+      "Todo el equipo pasa por debajo inclinándose hacia atrás, sin tocar el palo ni apoyar las manos.",
+      "Cuando hayan pasado todos, bajen el palo a los asientos y sostengan los extremos a la altura de la cintura.",
+      "La tercera vuelta es a la altura de la mitad del muslo. Quien falla repite."
+    ],
+    "boton": "todo el equipo haya pasado las tres alturas",
+    "cuidado": "Quien tenga molestias de espalda puede sostener el palo.",
+    "cancha": "k105,45,14,34;k175,45,14,34;r105,45,175,45;p45,45;a62,45,92,45;k105,105,14,34;k175,105,14,34;r105,105,175,105;q45,105;a62,105,92,105;t140,142,Tres alturas"
+  },
+  {
+    "id": "aro",
+    "nombre": "Pasar el aro",
+    "lugar": "aire",
+    "minutos": 5,
+    "jugadores": [3, 5],
+    "resumen": "Una cadena de manos por la que viaja un aro de cordel.",
+    "materiales": [
+      {
+        "nombre": "Cordel o cinturón amarrado en círculo",
+        "cantidad": 1,
+        "para": "e",
+        "donde": "c"
+      }
+    ],
+    "pasos": [
+      "El equipo forma una fila tomado de las manos.",
+      "El aro empieza en el brazo libre de la primera persona.",
+      "Cada participante pasa el cuerpo por el aro sin soltar las manos.",
+      "Cuando llega al final, el aro vuelve al comienzo."
+    ],
+    "boton": "el aro haya ido y vuelto",
+    "cuidado": "Hagan el círculo grande, de un metro de ancho. Nunca lo dejen alrededor del cuello.",
+    "cancha": "r60,45,260,45;h60,45;p60,45;p110,45;p160,45;p210,45;p260,45;a80,20,240,20;r60,105,260,105;h160,105;q60,105;q110,105;q160,105;q210,105;q260,105;t160,142,Sin soltarse las manos"
+  },
+  {
+    "id": "ciegas",
+    "nombre": "Obstáculos a ciegas",
+    "lugar": "aire",
+    "minutos": 15,
+    "jugadores": [2, 5],
+    "resumen": "Una persona vendada cruza un campo guiada por su equipo.",
+    "materiales": [
+      { "nombre": "Pañuelo o polera para vendar", "cantidad": 1, "para": "e", "donde": "c" },
+      { "nombre": "Cojín o caja vacía", "cantidad": 4, "para": "e", "donde": "c" },
+      { "nombre": "Tiza o cinta adhesiva", "cantidad": 1, "para": "g", "donde": "a" }
+    ],
+    "pasos": [
+      "Repartan los obstáculos entre la salida y la meta.",
+      "Una persona se venda los ojos. Su equipo la espera en la meta y la guía solo con la voz.",
+      "Si toca un obstáculo, da una vuelta en su lugar antes de seguir.",
+      "Al llegar, le pasa la venda a la siguiente persona, que parte desde la salida."
+    ],
+    "boton": "todo el equipo haya cruzado con los ojos vendados",
+    "cuidado": "Usa solo objetos blandos y camina. Una persona acompaña al lado para evitar golpes.",
+    "cancha": "l45;m275;p65,75;k110,50;k130,105;k170,75;k210,40;k225,110;a80,75,95,80;p295,40;p295,75;p295,110;t45,142,Salida;t275,142,Meta"
+  },
+  {
+    "id": "torre",
+    "nombre": "Torre de vasos",
+    "lugar": "interior",
+    "minutos": 5,
+    "jugadores": [2, 5],
+    "resumen": "Armar y desarmar una pirámide contra el reloj.",
+    "materiales": [
+      { "nombre": "Vaso plástico", "cantidad": 15, "para": "e", "donde": "a" },
+      { "nombre": "Mesa", "cantidad": 1, "para": "g", "donde": "c" }
+    ],
+    "pasos": [
+      "Cada equipo parte con sus 15 vasos apilados en una sola torre.",
+      "Arma una pirámide con base de cinco vasos.",
+      "Todos los participantes deben poner al menos un vaso.",
+      "Cuando esté completa, desármala y vuelve a apilar todo."
+    ],
+    "boton": "los 15 vasos estén otra vez apilados",
+    "cuidado": "Si la pirámide se cae, se empieza de nuevo.",
+    "cancha": "v80,110;v105,110;v130,110;v92,85;v117,85;v105,60;v205,110;v230,110;v255,110;v217,85;v242,85;v230,60;t160,142,Base de cinco vasos"
+  },
+  {
+    "id": "momia",
+    "nombre": "La momia",
+    "lugar": "interior",
+    "minutos": 10,
+    "jugadores": [2, 5],
+    "resumen": "Envolver a alguien del equipo con papel higiénico.",
+    "materiales": [
+      { "nombre": "Rollo de papel higiénico", "cantidad": 1, "para": "e", "donde": "a" }
+    ],
+    "pasos": [
+      "Cada equipo elige a su momia, que se queda quieta con los brazos pegados al cuerpo.",
+      "El resto la envuelve desde los pies hasta los hombros. La cara queda siempre libre.",
+      "Hay que usar el rollo completo.",
+      "Al terminar, la momia da tres pasos. Si el papel se corta, hay que arreglarlo."
+    ],
+    "boton": "la momia dé sus tres pasos",
+    "cuidado": "No cubran la boca, la nariz ni los ojos. Lejos de velas y parrillas.",
+    "cancha": "p100,75;p75,50;p75,100;p125,50;p125,100;h100,75;q220,75;q195,50;q195,100;q245,50;q245,100;h220,75;t160,142,Un rollo por momia"
+  },
+  {
+    "id": "galleta",
+    "nombre": "Galleta en la frente",
+    "lugar": "interior",
+    "minutos": 5,
+    "jugadores": [2, 5],
+    "resumen": "Llevar una galleta de la frente a la boca sin manos.",
+    "materiales": [
+      { "nombre": "Galleta redonda", "cantidad": 2, "para": "j", "donde": "a" },
+      { "nombre": "Servilleta", "cantidad": 1, "para": "j", "donde": "a" },
+      { "nombre": "Silla", "cantidad": 1, "para": "e", "donde": "c" }
+    ],
+    "pasos": [
+      "Una persona por equipo se sienta y mira al techo con la galleta en la frente.",
+      "A la señal, la mueve solo con los músculos de la cara.",
+      "Si se cae, la vuelve a poner en la frente.",
+      "Cuando se la come, le toca a la siguiente."
+    ],
+    "boton": "cada integrante se haya comido su galleta",
+    "cuidado": "Pregunta antes por alergias. Mastica sentado y sin hablar.",
+    "cancha": "n100,75;p100,75;o100,58;q220,75;n220,75;q220,75;o220,58;t160,142,De la frente a la boca"
+  },
+  {
+    "id": "papel",
+    "nombre": "Papel al vaso",
+    "lugar": "interior",
+    "minutos": 10,
+    "jugadores": [2, 5],
+    "resumen": "Embocar bolitas de papel en seis vasos.",
+    "materiales": [
+      { "nombre": "Vaso plástico", "cantidad": 6, "para": "e", "donde": "a" },
+      { "nombre": "Hoja de papel o de diario", "cantidad": 3, "para": "e", "donde": "c" },
+      { "nombre": "Mesa", "cantidad": 1, "para": "g", "donde": "c" },
+      { "nombre": "Tiza o cinta adhesiva", "cantidad": 1, "para": "g", "donde": "a" }
+    ],
+    "pasos": [
+      "Arruguen las hojas para formar tres bolitas por equipo.",
+      "Pongan seis vasos por equipo en la mesa y marquen la línea a 2 metros.",
+      "Cada persona lanza una bolita y pasa el turno. Retiren cada vaso acertado.",
+      "Una persona recoge las bolitas para seguir lanzando."
+    ],
+    "boton": "no les queden vasos",
+    "cuidado": "Quien recoge espera a que nadie esté lanzando.",
+    "cancha": "l60;p35,45;o75,45;a88,45,200,45;v222,33;v242,33;v262,33;v222,57;v242,57;v262,57;q35,105;o75,105;a88,105,200,105;v222,93;v242,93;v262,93;v222,117;v242,117;v262,117;t60,142,Línea"
+  },
+  {
+    "id": "carretilla",
+    "nombre": "Carretilla humana",
+    "lugar": "aire",
+    "minutos": 10,
+    "jugadores": [2, 4],
+    "resumen": "Una persona avanza con las manos y otra le sujeta las piernas.",
+    "materiales": [
+      {
+        "nombre": "Botella o zapatilla para marcar la vuelta",
+        "cantidad": 1,
+        "para": "e",
+        "donde": "c"
+      },
+      { "nombre": "Tiza o cinta adhesiva", "cantidad": 1, "para": "g", "donde": "a" }
+    ],
+    "pasos": [
+      "Formen parejas. Una apoya las manos en el suelo y la otra le toma los tobillos.",
+      "Avancen así hasta la botella.",
+      "Allí cambien los papeles y vuelvan.",
+      "La pareja siguiente sale cuando la anterior cruza la línea."
+    ],
+    "boton": "todas sus parejas hayan ido y vuelto",
+    "cuidado": "Solo en pasto y sin piedras. Distancia corta: 6 metros bastan.",
+    "cancha": "l50;p75,45;p100,45;r75,45,100,45;a118,45,225,45;c250,45;q75,105;q100,105;r75,105,100,105;a118,105,225,105;c250,105;t50,142,Salida;t250,142,Cambio"
+  },
+  {
+    "id": "oruga",
+    "nombre": "La oruga de globos",
+    "lugar": "aire",
+    "minutos": 10,
+    "jugadores": [3, 5],
+    "resumen": "Avanzar en fila con globos apretados entre los cuerpos.",
+    "materiales": [
+      { "nombre": "Globo inflado", "cantidad": 6, "para": "e", "donde": "a" },
+      { "nombre": "Tiza o cinta adhesiva", "cantidad": 1, "para": "g", "donde": "a" }
+    ],
+    "pasos": [
+      "El equipo se pone en fila, con un globo entre cada persona.",
+      "Los globos se sostienen con el pecho y la espalda, sin manos.",
+      "Caminen juntos hasta la meta, a unos 10 metros.",
+      "Si un globo cae o revienta, detengan la fila y repónganlo."
+    ],
+    "boton": "la oruga completa haya cruzado la meta",
+    "cuidado": "Pasos cortos y una sola persona marcando el ritmo.",
+    "cancha": "l35;p60,45;g77,45;p94,45;g111,45;p128,45;a145,45,255,45;q60,105;g77,105;q94,105;g111,105;q128,105;a145,105,255,105;m280;t35,142,Salida;t280,142,Meta"
+  },
+  {
+    "id": "espalda",
+    "nombre": "Dibujo en la espalda",
+    "lugar": "interior",
+    "minutos": 10,
+    "jugadores": [3, 5],
+    "resumen": "Un dibujo que viaja de espalda en espalda hasta el papel.",
+    "materiales": [
+      { "nombre": "Hoja de papel", "cantidad": 5, "para": "e", "donde": "c" },
+      { "nombre": "Lápiz", "cantidad": 1, "para": "e", "donde": "c" },
+      {
+        "nombre": "Papelito con un dibujo simple (casa, pez, sol)",
+        "cantidad": 10,
+        "para": "g",
+        "donde": "c"
+      }
+    ],
+    "pasos": [
+      "El equipo se sienta en fila mirando al frente. La primera persona tiene el papel.",
+      "La última ve un papelito y dibuja con el dedo en la espalda de quien tiene delante.",
+      "Cada persona repite lo que sintió en la espalda siguiente.",
+      "La primera lo dibuja en la hoja. El otro equipo decide si se reconoce."
+    ],
+    "boton": "tengan tres dibujos aprobados",
+    "cuidado": "Avisa que habrá contacto en la espalda y deja que cada quien decida si participa.",
+    "cancha": "k50,45;p80,45;p120,45;p160,45;p200,45;a200,22,90,22;k50,105;q80,105;q120,105;q160,105;q200,105;k250,75;t50,142,Papel;t250,142,Tarjeta"
+  },
+  {
+    "id": "mimica",
+    "nombre": "Mímica relámpago",
+    "lugar": "interior",
+    "minutos": 15,
+    "jugadores": [2, 5],
+    "resumen": "Adivinar todas las palabras posibles en un minuto.",
+    "materiales": [
+      { "nombre": "Papelito con una palabra", "cantidad": 30, "para": "g", "donde": "c" },
+      { "nombre": "Bolsa, gorro o tazón", "cantidad": 1, "para": "e", "donde": "c" }
+    ],
+    "pasos": [
+      "Escriban películas, animales y oficios en papelitos y repártanlos en dos bolsas.",
+      "Una persona saca un papelito y lo representa sin hablar ni señalar objetos.",
+      "Su equipo adivina. Con cada acierto pasa a actuar la siguiente persona.",
+      "Se pueden devolver dos papelitos por equipo."
+    ],
+    "boton": "hayan adivinado ocho palabras",
+    "cuidado": "Eviten imitar a personas presentes si no les hace gracia.",
+    "cancha": "b160,40;p80,45;p60,75;p90,85;a128,60,102,58;q240,45;q260,75;q230,85;a192,60,218,58;t160,142,Ocho palabras"
+  },
+  {
+    "id": "tararear",
+    "nombre": "Tararea la canción",
+    "lugar": "interior",
+    "minutos": 15,
+    "jugadores": [2, 5],
+    "resumen": "Reconocer canciones tarareadas, sin letra ni silbidos.",
+    "materiales": [
+      {
+        "nombre": "Papelito con el nombre de una canción conocida",
+        "cantidad": 20,
+        "para": "g",
+        "donde": "c"
+      }
+    ],
+    "pasos": [
+      "Cada equipo escribe diez canciones conocidas y se las entrega al otro, boca abajo.",
+      "Una persona toma un papelito y tararea la canción con la boca cerrada.",
+      "Cuando su equipo dice el título, sigue la próxima persona.",
+      "Si nadie la reconoce, la dejan al final del montón y toman otra."
+    ],
+    "boton": "hayan reconocido cinco canciones",
+    "cuidado": "Elige canciones que conozcan todas las edades presentes.",
+    "cancha": "k100,40;p70,75;p50,100;p100,100;k220,40;q250,75;q220,100;q270,100;t160,142,Cinco canciones"
+  },
+  {
+    "id": "tesoro",
+    "nombre": "Búsqueda fotográfica",
+    "lugar": "aire",
+    "minutos": 15,
+    "jugadores": [2, 5],
+    "resumen": "Una lista de fotos que encontrar o actuar por el lugar.",
+    "materiales": [
+      {
+        "nombre": "Celular con cámara, distinto al del botón",
+        "cantidad": 1,
+        "para": "e",
+        "donde": "c"
+      },
+      { "nombre": "Hoja de papel", "cantidad": 1, "para": "e", "donde": "c" },
+      { "nombre": "Lápiz", "cantidad": 1, "para": "e", "donde": "c" }
+    ],
+    "pasos": [
+      "Entre todos escriban ocho fotos por conseguir: algo redondo, una sombra divertida, el equipo saltando.",
+      "Definan los límites del lugar. Los celulares que son botones se quedan en su sitio.",
+      "Los equipos salen juntos y no pueden separarse.",
+      "A la vuelta, el otro equipo revisa las fotos."
+    ],
+    "boton": "vuelvan todos con las ocho fotos",
+    "cuidado": "No entren a propiedades ajenas ni fotografíen a desconocidos.",
+    "cancha": "p160,65;p145,85;p175,85;k50,35;k265,40;k55,115;k265,115;a140,65,75,42;a180,65,240,45;a140,95,80,112;a180,95,240,112;t160,142,Todo el equipo junto"
+  },
+  {
+    "id": "nudo",
+    "nombre": "Nudo humano",
+    "lugar": "aire",
+    "minutos": 10,
+    "jugadores": [4, 5],
+    "resumen": "Desenredar un lío de brazos sin soltarse.",
+    "materiales": [],
+    "pasos": [
+      "El equipo forma un círculo apretado, hombro con hombro.",
+      "Cada persona toma dos manos de personas distintas. No puede ser la de al lado.",
+      "A la señal, se desenredan pasando por encima y por debajo.",
+      "Se puede girar la muñeca, pero no soltar."
+    ],
+    "boton": "queden en círculo sin haberse soltado",
+    "cuidado": "Con pocas personas puede quedar un nudo imposible: suelten una mano y sigan. Nada de tirones.",
+    "cancha": "r70,50,130,100;r130,50,70,100;r100,35,130,100;r100,35,70,100;r70,50,130,50;p100,35;p130,50;p70,50;p130,100;p70,100;a155,75,190,75;h240,75;q240,53;q262,70;q218,70;q253,95;q227,95;t160,142,Del nudo al círculo"
+  },
+  {
+    "id": "pan",
+    "nombre": "El pan colgante",
+    "lugar": "aire",
+    "minutos": 5,
+    "jugadores": [2, 5],
+    "resumen": "Comerse un pan que cuelga de un hilo, sin manos.",
+    "materiales": [
+      { "nombre": "Pan chico", "cantidad": 1, "para": "j", "donde": "a" },
+      { "nombre": "Metro de hilo o lana", "cantidad": 1, "para": "j", "donde": "c" },
+      { "nombre": "Cordel para colgar", "cantidad": 1, "para": "g", "donde": "c" },
+      { "nombre": "Servilleta", "cantidad": 1, "para": "j", "donde": "a" }
+    ],
+    "pasos": [
+      "Tiendan el cordel y cuelguen un pan a la altura de la boca de cada persona.",
+      "Todos ponen las manos detrás de la espalda.",
+      "A la señal, se come sin tocar el pan con las manos.",
+      "Si se cae al suelo, esa persona toma otro pan y lo come con las manos atrás desde una servilleta."
+    ],
+    "boton": "todos se hayan comido su pan",
+    "cuidado": "Pregunten por alergias y celiaquía. Nadie corre ni ríe con la boca llena.",
+    "cancha": "r40,25,280,25;r80,25,80,55;r120,25,120,55;r200,25,200,55;r240,25,240,55;o80,60;o120,60;o200,60;o240,60;p80,90;p120,90;q200,90;q240,90;t160,142,Manos atrás"
+  },
+  {
+    "id": "porotos",
+    "nombre": "Relevo de porotos",
+    "lugar": "interior",
+    "minutos": 10,
+    "jugadores": [2, 5],
+    "resumen": "Mover porotos aspirando con una bombilla.",
+    "materiales": [
+      { "nombre": "Bombilla (pajita) ancha", "cantidad": 1, "para": "j", "donde": "a" },
+      { "nombre": "Poroto seco", "cantidad": 20, "para": "e", "donde": "a" },
+      { "nombre": "Plato hondo", "cantidad": 2, "para": "e", "donde": "c" }
+    ],
+    "pasos": [
+      "Pon los porotos en un plato y otro vacío a 50 centímetros.",
+      "Cada persona aspira con su bombilla para levantar un poroto.",
+      "Lo lleva hasta el plato vacío y lo suelta.",
+      "Cada participante mueve cuatro y pasa el turno."
+    ],
+    "boton": "los 20 porotos estén en el otro plato",
+    "cuidado": "El poroto debe ser más grande que el agujero de la bombilla. Pruébalo antes para que nadie lo aspire.",
+    "cancha": "k160,45,220,44;k160,105,220,44;o90,45;o98,40;o98,50;a115,45,200,45;h230,45;p40,45;o90,105;o98,100;o98,110;a115,105,200,105;h230,105;q40,105;t95,142,Lleno;t230,142,Vacío"
+  },
+  {
+    "id": "islas",
+    "nombre": "Islas de cartón",
+    "lugar": "aire",
+    "minutos": 15,
+    "jugadores": [3, 5],
+    "resumen": "Cruzar un río imaginario con menos islas que personas.",
+    "materiales": [
+      { "nombre": "Caja de cartón desarmada", "cantidad": 4, "para": "e", "donde": "a" },
+      { "nombre": "Tiza o cinta adhesiva", "cantidad": 1, "para": "g", "donde": "a" }
+    ],
+    "pasos": [
+      "Marca dos orillas separadas por 8 metros. Entre ellas todo es agua.",
+      "El equipo avanza pisando solo los cartones.",
+      "Hay que pasar el último cartón hacia adelante para seguir.",
+      "Si alguien pisa el agua, todo el equipo vuelve a la orilla."
+    ],
+    "boton": "todo el equipo esté en la otra orilla",
+    "cuidado": "En baldosas el cartón resbala. Mejor pasto o cemento áspero.",
+    "cancha": "l40;k80,45;p80,45;k120,45;p120,45;k160,45;a172,20,215,20;k80,105;q80,105;k120,105;q120,105;k160,105;m280;t40,142,Orilla;t280,142,Orilla"
+  },
+  {
+    "id": "disfraz",
+    "nombre": "Relevo del disfraz",
+    "lugar": "aire",
+    "minutos": 10,
+    "jugadores": [2, 5],
+    "resumen": "Ponerse y sacarse ropa gigante a toda velocidad.",
+    "materiales": [
+      {
+        "nombre": "Bolsa con gorro, polera y pantalón grandes",
+        "cantidad": 1,
+        "para": "e",
+        "donde": "c"
+      },
+      { "nombre": "Tiza o cinta adhesiva", "cantidad": 1, "para": "g", "donde": "a" }
+    ],
+    "pasos": [
+      "Deja la bolsa de cada equipo a unos 8 metros.",
+      "La primera persona corre, se pone todo sobre su ropa y saluda al público.",
+      "Se lo quita, lo devuelve a la bolsa y regresa.",
+      "La siguiente sale cuando recibe la palmada."
+    ],
+    "boton": "todos se hayan disfrazado y la ropa esté de vuelta en la bolsa",
+    "cuidado": "Mismas prendas para todos. No se corre con el pantalón puesto.",
+    "cancha": "l50;p30,45;p70,45;a90,45,225,45;b255,45;q30,105;q70,105;a90,105,225,105;b255,105;t50,142,Salida;t255,142,Ropa"
+  },
+  {
+    "id": "bolos",
+    "nombre": "Bolos con botellas",
+    "lugar": "aire",
+    "minutos": 10,
+    "jugadores": [2, 5],
+    "resumen": "Botar seis botellas rodando una pelota.",
+    "materiales": [
+      {
+        "nombre": "Botella plástica con un poco de agua",
+        "cantidad": 6,
+        "para": "e",
+        "donde": "c"
+      },
+      {
+        "nombre": "Pelota o par de calcetines enrollados",
+        "cantidad": 1,
+        "para": "e",
+        "donde": "c"
+      },
+      { "nombre": "Tiza o cinta adhesiva", "cantidad": 1, "para": "g", "donde": "a" }
+    ],
+    "pasos": [
+      "Cada equipo ordena sus seis botellas en triángulo: 3, 2 y 1.",
+      "Marquen la línea de tiro a 5 metros.",
+      "Una persona lanza, recoge la pelota y se la entrega a la siguiente.",
+      "Las botellas caídas no se vuelven a parar."
+    ],
+    "boton": "hayan caído las seis botellas",
+    "cuidado": "No uses botellas de vidrio.",
+    "cancha": "l65;p40,45;o82,45;a95,45,195,45;v215,45;v235,33;v235,57;v255,21;v255,45;v255,69;q40,105;o82,105;a95,105,195,105;v215,105;v235,93;v235,117;v255,82;v255,105;v255,128;t65,142,Línea"
+  },
+  {
+    "id": "aros",
+    "nombre": "Tiro de aros",
+    "lugar": "aire",
+    "minutos": 10,
+    "jugadores": [2, 5],
+    "resumen": "Ensartar aros de cartón en botellas.",
+    "materiales": [
+      { "nombre": "Plato de cartón recortado como aro", "cantidad": 5, "para": "e", "donde": "a" },
+      { "nombre": "Botella plástica llena", "cantidad": 3, "para": "e", "donde": "c" },
+      { "nombre": "Tiza o cinta adhesiva", "cantidad": 1, "para": "g", "donde": "a" }
+    ],
+    "pasos": [
+      "Recorten el centro de los platos para hacer cinco aros por equipo.",
+      "Pongan tres botellas por equipo, a 2, 3 y 4 metros de la línea.",
+      "Cada persona lanza un aro y pasa el turno. Los aros se recogen cuando se acaban.",
+      "Un aro cuenta cuando queda alrededor del cuello de la botella."
+    ],
+    "boton": "hayan ensartado cuatro aros",
+    "cuidado": "Recojan los aros solo cuando nadie esté lanzando.",
+    "cancha": "l60;p35,45;h90,45;a115,45,145,45;v165,45;v215,45;v265,45;q35,105;h90,105;a115,105,145,105;v165,105;v215,105;v265,105;t60,142,Línea;t165,142,2 m;t265,142,4 m"
+  },
+  {
+    "id": "aviones",
+    "nombre": "Aviones de papel",
+    "lugar": "interior",
+    "minutos": 10,
+    "jugadores": [2, 5],
+    "resumen": "Aterrizar tres aviones de papel dentro de un balde.",
+    "materiales": [
+      { "nombre": "Hoja de papel", "cantidad": 2, "para": "j", "donde": "c" },
+      { "nombre": "Balde u olla grande", "cantidad": 1, "para": "e", "donde": "c" },
+      { "nombre": "Tiza o cinta adhesiva", "cantidad": 1, "para": "g", "donde": "a" }
+    ],
+    "pasos": [
+      "Cada persona pliega su avión antes de empezar.",
+      "Pongan un balde por equipo a 3 metros de la línea.",
+      "Lancen por turnos. Quien falla recoge su avión y vuelve a la fila.",
+      "Se puede arreglar o cambiar el avión en cualquier momento."
+    ],
+    "boton": "tres aviones hayan caído en su balde",
+    "cuidado": "Nadie se pone delante de la línea durante los lanzamientos.",
+    "cancha": "l60;p35,45;a75,45,225,40;b255,45;q35,105;a75,105,225,100;b255,105;t60,142,Línea;t255,142,Balde"
+  },
+  {
+    "id": "memoria",
+    "nombre": "La bandeja secreta",
+    "lugar": "interior",
+    "minutos": 10,
+    "jugadores": [2, 5],
+    "resumen": "Memorizar veinte objetos en un minuto y escribirlos.",
+    "materiales": [
+      { "nombre": "Objeto pequeño distinto", "cantidad": 20, "para": "g", "donde": "c" },
+      { "nombre": "Paño para tapar", "cantidad": 1, "para": "g", "donde": "c" },
+      { "nombre": "Hoja de papel", "cantidad": 1, "para": "e", "donde": "c" },
+      { "nombre": "Lápiz", "cantidad": 1, "para": "e", "donde": "c" }
+    ],
+    "pasos": [
+      "Alguien que no compite pone los objetos en una mesa y los tapa. Si juegan todos, cada equipo pone diez.",
+      "Destapen los objetos durante un minuto y vuelvan a taparlos.",
+      "Cada equipo escribe lo que recuerda.",
+      "Al presionar, se revisa la lista. Si hay errores, el otro equipo gana el punto."
+    ],
+    "boton": "tengan quince objetos en la lista",
+    "cuidado": "Repártanse la bandeja: cada persona memoriza una zona.",
+    "cancha": "k160,70,110,70;o130,55;v160,55;o190,55;g130,85;o160,85;v190,85;p60,60;p60,95;q260,60;q260,95;t160,142,Un minuto para mirar"
+  },
+  {
+    "id": "manta",
+    "nombre": "Dar vuelta la manta",
+    "lugar": "aire",
+    "minutos": 10,
+    "jugadores": [3, 5],
+    "resumen": "Voltear una manta con todo el equipo encima.",
+    "materiales": [
+      { "nombre": "Sábana, manta o toalla grande", "cantidad": 1, "para": "e", "donde": "c" }
+    ],
+    "pasos": [
+      "Extiende la manta y que todo el equipo se pare encima.",
+      "El objetivo es darla vuelta sin que nadie pise el suelo.",
+      "Conversen un plan antes de moverse.",
+      "Si alguien pisa afuera, la manta vuelve a su posición inicial."
+    ],
+    "boton": "estén todos parados sobre el reverso de la manta",
+    "cuidado": "Quítense los zapatos. Para más dificultad, dobla la manta por la mitad.",
+    "cancha": "k90,70,100,80;p65,55;p90,75;p115,55;p75,95;p110,95;k230,70,100,80;q205,55;q230,75;q255,55;q215,95;q250,95;t160,142,Nadie pisa el suelo"
+  },
+  {
+    "id": "chorro",
+    "nombre": "Chorro al vaso",
+    "lugar": "agua",
+    "minutos": 10,
+    "jugadores": [2, 5],
+    "resumen": "Derribar vasos con el chorro de una botella.",
+    "materiales": [
+      {
+        "nombre": "Botella plástica con la tapa perforada",
+        "cantidad": 1,
+        "para": "e",
+        "donde": "c"
+      },
+      { "nombre": "Vaso plástico", "cantidad": 6, "para": "e", "donde": "a" },
+      { "nombre": "Mesa", "cantidad": 1, "para": "g", "donde": "c" },
+      { "nombre": "Balde u olla grande con agua", "cantidad": 1, "para": "e", "donde": "c" }
+    ],
+    "pasos": [
+      "Hagan un agujero pequeño en la tapa de cada botella y llénenla de agua.",
+      "Alineen seis vasos por equipo en el borde de la mesa, a 2 metros de la línea.",
+      "Cada persona aprieta la botella una vez y la pasa.",
+      "Se puede recargar cuando haga falta."
+    ],
+    "boton": "hayan caído los seis vasos",
+    "cuidado": "No apunten a la cara. Un adulto perfora las tapas.",
+    "cancha": "l70;b25,45;p50,45;a85,45,210,45;v235,30;v255,30;v235,55;v255,55;b25,105;q50,105;a85,105,210,105;v235,90;v255,90;v235,115;v255,115;t70,142,Línea de tiro"
+  }
+]

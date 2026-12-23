@@ -1,0 +1,422 @@
+{
+  "juegos": [
+    {
+      "id": "nunca",
+      "nombre": "Yo nunca nunca",
+      "personas": "3 o más",
+      "enPantalla": true,
+      "resumen": "Lee la frase. Quien sí lo ha hecho, {t:1}.",
+      "materiales": ["Un vaso por persona"],
+      "pasos": [
+        "Alguien lee la carta en voz alta.",
+        "Toda persona que lo haya hecho {t:1}.",
+        "Si nadie lo ha hecho, quien leyó {t:1}."
+      ]
+    },
+    {
+      "id": "probable",
+      "nombre": "¿Quién es más probable?",
+      "personas": "4 o más",
+      "enPantalla": true,
+      "resumen": "Todos votan a la vez. La persona más votada {t:1}.",
+      "materiales": ["Un vaso por persona"],
+      "pasos": [
+        "Lean la pregunta.",
+        "A la cuenta de tres, apunten con el dedo.",
+        "Quien recibe más votos {t:1}. Si hay empate, {T:1} todas las personas empatadas."
+      ]
+    },
+    {
+      "id": "verdad",
+      "nombre": "Verdad o reto",
+      "personas": "3 o más",
+      "enPantalla": true,
+      "resumen": "La página elige a quién le toca. Si no cumple, {t:2}.",
+      "materiales": ["Un vaso por persona"],
+      "pasos": [
+        "La página sortea a quién le toca entre las personas conectadas.",
+        "Quien sale elige verdad o reto.",
+        "Si no quiere responder o cumplir, {t:2} y sigue el juego."
+      ]
+    },
+    {
+      "id": "rey",
+      "nombre": "La copa del rey",
+      "personas": "3 o más",
+      "enPantalla": true,
+      "resumen": "Una baraja con una regla por carta y una copa al centro.",
+      "materiales": ["Un vaso por persona", "Una copa grande para el centro"],
+      "pasos": [
+        "Por turnos, cada persona saca una carta y todos cumplen su regla.",
+        "Con los tres primeros reyes, quien lo saca vierte un poco de su bebida en la copa del centro.",
+        "Quien saca el cuarto rey bebe un sorbo de la copa. Nadie tiene que terminarla."
+      ]
+    },
+    {
+      "id": "mayor",
+      "nombre": "¿Mayor o menor?",
+      "personas": "2 o más",
+      "enPantalla": true,
+      "resumen": "Adivina la carta siguiente. El castigo crece con la racha.",
+      "materiales": ["Un vaso por persona"],
+      "pasos": [
+        "Miren la carta y decidan si la próxima será mayor o menor. El as es la más baja.",
+        "Si aciertas, pasa el turno y sube la racha.",
+        "Si fallas, cumples el castigo que marca la pantalla: nunca más de 3."
+      ]
+    },
+    {
+      "id": "bomba",
+      "nombre": "La bomba",
+      "personas": "3 o más",
+      "enPantalla": true,
+      "resumen": "Digan palabras de una categoría antes de que explote.",
+      "materiales": ["Un objeto que pase de mano en mano", "Un vaso por persona"],
+      "pasos": [
+        "Pásense un objeto. Quien lo tiene dice una palabra de la categoría y lo pasa.",
+        "No se puede repetir.",
+        "A quien le explote, {t:2}."
+      ]
+    },
+    {
+      "id": "tres",
+      "nombre": "Tres en siete segundos",
+      "personas": "2 o más",
+      "enPantalla": true,
+      "resumen": "Nombra tres cosas antes de que acabe el tiempo.",
+      "materiales": ["Un vaso por persona"],
+      "pasos": [
+        "Alguien lee el tema a quien le toca.",
+        "Tiene 7 segundos para nombrar tres cosas.",
+        "Si no alcanza, {t:1}. Si alcanza, {r:1}."
+      ]
+    },
+    {
+      "id": "ruleta",
+      "nombre": "La ruleta",
+      "personas": "3 o más",
+      "enPantalla": true,
+      "resumen": "Gírala y cumple lo que salga.",
+      "materiales": ["Un vaso por persona"],
+      "pasos": [
+        "Por turnos, cada persona gira la ruleta.",
+        "Cumple la casilla que sale.",
+        "Las reglas inventadas duran hasta que alguien invente otra."
+      ]
+    },
+    {
+      "id": "flip",
+      "nombre": "Flip cup",
+      "personas": "2 equipos de 2 a 5",
+      "enPantalla": false,
+      "resumen": "Relevo de voltear vasos en el borde de la mesa.",
+      "materiales": ["Un vaso plástico por persona", "Una mesa larga", "Un paño"],
+      "pasos": [
+        "Los equipos se ponen frente a frente, cada persona con un vaso servido hasta un cuarto.",
+        "La primera bebe, deja el vaso boca arriba en el borde y lo golpea desde abajo con un dedo.",
+        "Cuando cae boca abajo, sigue la próxima persona.",
+        "Gana el equipo que termina primero."
+      ]
+    },
+    {
+      "id": "pong",
+      "nombre": "Beer pong",
+      "personas": "2 equipos de 1 a 5",
+      "enPantalla": false,
+      "resumen": "Embocar pelotas en los vasos del equipo rival.",
+      "materiales": [
+        "12 vasos plásticos",
+        "2 pelotas de ping pong",
+        "Una mesa larga",
+        "Un vaso con agua para lavar las pelotas"
+      ],
+      "pasos": [
+        "Arma un triángulo de seis vasos a cada lado, con agua dentro.",
+        "Cada equipo lanza dos pelotas por turno.",
+        "Si entra, se retira ese vaso y el equipo rival {t:1} de sus propios vasos.",
+        "Gana quien elimina todos los vasos rivales."
+      ]
+    },
+    {
+      "id": "moneda",
+      "nombre": "La moneda",
+      "personas": "3 o más",
+      "enPantalla": false,
+      "resumen": "Hacer rebotar una moneda dentro de un vaso.",
+      "materiales": ["Una moneda", "Un vaso bajo y vacío", "Una mesa dura"],
+      "pasos": [
+        "Por turnos, haz rebotar la moneda en la mesa para que caiga en el vaso vacío.",
+        "Si entra, {r:1} y tira de nuevo.",
+        "Tras tres aciertos seguidos, inventas una regla.",
+        "Si fallas, pasa el turno."
+      ]
+    },
+    {
+      "id": "medusa",
+      "nombre": "Medusa",
+      "personas": "5 o más",
+      "enPantalla": false,
+      "resumen": "Miradas que se cruzan y se pagan.",
+      "materiales": ["Un vaso por persona"],
+      "pasos": [
+        "Todos en círculo miran hacia abajo.",
+        "Alguien cuenta hasta tres y todos levantan la vista hacia una persona.",
+        "Si te está mirando de vuelta, las dos gritan Medusa.",
+        "La última en gritar {t:1}."
+      ]
+    },
+    {
+      "id": "siete",
+      "nombre": "El siete prohibido",
+      "personas": "4 o más",
+      "enPantalla": false,
+      "resumen": "Contar en ronda sin decir los múltiplos de siete.",
+      "materiales": ["Un vaso por persona"],
+      "pasos": [
+        "Cuenten en ronda desde el uno, un número por persona.",
+        "Los múltiplos de 7 y los que terminan en 7 se reemplazan por un aplauso.",
+        "Tras cada aplauso cambia el sentido de la ronda.",
+        "Quien se equivoca {t:1} y se empieza desde el uno."
+      ]
+    },
+    {
+      "id": "piramide",
+      "nombre": "La pirámide",
+      "personas": "3 a 8",
+      "enPantalla": false,
+      "resumen": "Cartas, memoria y mucho bluff.",
+      "materiales": ["Una baraja de 52 cartas", "Un vaso por persona"],
+      "pasos": [
+        "Pon 10 cartas boca abajo en pirámide: 4, 3, 2 y 1. Reparte 4 a cada persona, que las mira una sola vez.",
+        "Voltea la pirámide carta por carta, desde la base.",
+        "Si dices tener una igual, repartes sorbos según la fila: 1 en la base y hasta 4 en la punta.",
+        "Quien los recibe puede dudar. Si mentías, los tomas tú; si era cierto, toma el doble, con un tope de 4."
+      ]
+    }
+  ],
+  "mazos": {
+    "nunca": [
+      "me he quedado dormido en una fiesta",
+      "le he escrito a mi ex después de medianoche",
+      "he fingido estar enfermo para no ir a trabajar",
+      "he mandado un mensaje a la persona equivocada",
+      "me he reído en un momento muy serio",
+      "he revisado el celular de alguien",
+      "he mentido sobre mi edad",
+      "he cantado karaoke frente a desconocidos",
+      "me he colado en una fiesta",
+      "he perdido el celular en una noche de fiesta",
+      "he regalado algo que me regalaron",
+      "he hecho una compra carísima de madrugada",
+      "he fingido conocer una canción",
+      "me he caído en público y seguido como si nada",
+      "he stalkeado a alguien hasta su primera foto",
+      "he llorado con una película infantil",
+      "he comido algo del suelo",
+      "he dicho \"voy saliendo\" desde la cama",
+      "he salido con alguien solo por la comida",
+      "me he quedado afuera de mi casa sin llaves",
+      "he olvidado el nombre de alguien mientras lo presentaba",
+      "me ha gustado alguien de este grupo",
+      "he usado la misma ropa tres días seguidos",
+      "he hablado mal de alguien que estaba detrás de mí",
+      "he bailado arriba de una mesa",
+      "he terminado una relación por mensaje",
+      "he hecho trampa en un juego de mesa",
+      "he inventado una excusa para irme de una cita",
+      "he saludado a alguien que no me saludaba a mí",
+      "me he subido al bus equivocado",
+      "he culpado a la mascota de algo que hice yo",
+      "he visto una serie entera en un fin de semana",
+      "he dado un número falso",
+      "he ido a trabajar sin dormir",
+      "he escuchado una conversación ajena a propósito",
+      "he bloqueado y desbloqueado a alguien el mismo día",
+      "he roto algo en casa ajena y no lo dije",
+      "he practicado una discusión en la ducha",
+      "he enviado un audio de más de cinco minutos",
+      "he prometido no volver a tomar"
+    ],
+    "probable": [
+      "llegar tarde a su propio matrimonio",
+      "hacerse famoso por un video vergonzoso",
+      "sobrevivir a un apocalipsis zombi",
+      "olvidar el cumpleaños de su mejor amigo",
+      "gastarse todo el sueldo en un día",
+      "adoptar diez mascotas",
+      "volver con su ex",
+      "quedarse dormido primero esta noche",
+      "ganar un reality",
+      "irse a vivir a otro país sin avisar",
+      "llorar en un comercial",
+      "perderse con el GPS encendido",
+      "hablarle a un desconocido durante horas",
+      "hacer una pregunta incómoda en una cena",
+      "comerse lo que otra persona guardó en el refrigerador",
+      "ser presidente",
+      "aprender una coreografía completa",
+      "terminar cantando en la calle",
+      "contar un secreto sin querer",
+      "ganar una pelea con una paloma",
+      "creer una noticia falsa",
+      "responder un mensaje tres semanas después",
+      "casarse primero",
+      "ser descubierto mintiendo por reírse",
+      "hacerse un tatuaje en un impulso",
+      "organizar el próximo asado y no llegar",
+      "discutir con una máquina expendedora",
+      "tener una vida secreta",
+      "salir en las noticias",
+      "quedarse con la última porción",
+      "decir \"la última y nos vamos\" cinco veces",
+      "perder los documentos en un viaje",
+      "convertirse en millonario",
+      "reírse en un funeral",
+      "mandar un mensaje del que se arrepienta hoy"
+    ],
+    "verdad": [
+      "¿Cuál es la mentira más grande que has dicho este año?",
+      "¿Qué fue lo último que buscaste en internet?",
+      "¿Quién de aquí te cayó mal al conocerlo?",
+      "¿Cuál ha sido tu peor cita?",
+      "¿Qué canción te da vergüenza admitir que te gusta?",
+      "¿Qué es lo más infantil que todavía haces?",
+      "¿A quién de aquí le pedirías ayuda para esconder un secreto?",
+      "¿Cuál fue tu mayor vergüenza en el trabajo o el colegio?",
+      "¿Qué hábito tuyo molesta a los demás?",
+      "¿Has tenido un amor platónico de este grupo?",
+      "¿Qué es lo más raro que has comido?",
+      "¿Cuál es la excusa que más usas?",
+      "¿Qué cambiarías de tu última relación?",
+      "¿Cuál es tu mayor miedo tonto?",
+      "¿Qué mensaje te arrepientes de haber enviado?",
+      "¿Qué regalo recibiste y odiaste?",
+      "¿Cuál es el apodo que menos te ha gustado?",
+      "¿Qué harías si nadie pudiera enterarse?",
+      "¿Qué es lo más caro que has roto?",
+      "¿A qué persona famosa invitarías a salir?",
+      "¿Cuándo fue la última vez que lloraste?",
+      "¿Qué opinión impopular defiendes?",
+      "¿Qué talento inútil tienes?",
+      "¿Qué es lo primero que notas en alguien que te gusta?"
+    ],
+    "reto": [
+      "Habla con acento extranjero hasta tu próximo turno.",
+      "Baila 20 segundos sin música.",
+      "Imita a alguien del grupo hasta que adivinen quién es.",
+      "Vende un objeto cercano como si fuera de lujo.",
+      "Haz tu mejor llamada de telenovela con un zapato.",
+      "Di el abecedario al revés, hasta donde llegues.",
+      "Mantén una cara seria mientras todos intentan hacerte reír por 30 segundos.",
+      "Narra lo que hace el grupo como comentarista deportivo.",
+      "Canta el coro de una canción que elija el grupo.",
+      "Haz 10 sentadillas contando en otro idioma.",
+      "Habla en rima durante dos minutos.",
+      "Deja que el grupo te invente un peinado.",
+      "Haz un brindis emotivo por el refrigerador.",
+      "Camina por la pasarela como modelo de alta costura.",
+      "Dile algo bonito a cada persona del grupo.",
+      "Actúa como gato hasta tu próximo turno.",
+      "Cuenta un chiste. Si nadie se ríe, cuenta otro.",
+      "Intercambia una prenda de abrigo o un accesorio con alguien.",
+      "Inventa una coreografía de 15 segundos y enséñala.",
+      "Muestra la foto más antigua de tu galería.",
+      "Haz de estatua hasta que alguien te toque el hombro.",
+      "Habla sin cerrar la boca durante un minuto.",
+      "Dibuja a alguien del grupo con los ojos cerrados.",
+      "Pide perdón a una planta con total sinceridad."
+    ],
+    "bomba": [
+      "Marcas de cerveza",
+      "Cosas que hay en un asado",
+      "Países de Asia",
+      "Canciones de reguetón",
+      "Excusas para llegar tarde",
+      "Películas de terror",
+      "Frutas",
+      "Cosas que llevas a la playa",
+      "Superhéroes",
+      "Palabras que terminan en \"ón\"",
+      "Marcas de autos",
+      "Ingredientes de pizza",
+      "Animales con cuernos",
+      "Cosas que se dicen en una pelea de pareja",
+      "Capitales de América",
+      "Cantantes que ya murieron",
+      "Deportes sin pelota",
+      "Cosas pegajosas",
+      "Series de televisión",
+      "Personajes de dibujos animados",
+      "Cosas que se pierden siempre",
+      "Tragos preparados",
+      "Apodos cariñosos",
+      "Objetos de un baño",
+      "Marcas de ropa",
+      "Cosas de color verde",
+      "Villanos de película",
+      "Palabras en inglés que usas a diario",
+      "Comidas de Navidad",
+      "Profesiones peligrosas"
+    ],
+    "tres": [
+      "tres sabores de helado",
+      "tres futbolistas retirados",
+      "tres cosas que encuentras en un velador",
+      "tres razas de perro",
+      "tres películas de animación",
+      "tres razones para terminar con alguien",
+      "tres países que empiecen con C",
+      "tres insultos suaves",
+      "tres cosas que haces antes de dormir",
+      "tres instrumentos de viento",
+      "tres canciones de los noventa",
+      "tres tipos de queso",
+      "tres cosas que dice tu mamá",
+      "tres aplicaciones de tu celular",
+      "tres animales marinos",
+      "tres famosos con bigote",
+      "tres cosas que flotan",
+      "tres postres",
+      "tres juegos de mesa",
+      "tres frases para ligar",
+      "tres dioses de la mitología",
+      "tres cosas que se rompen fácil",
+      "tres palabras con Z",
+      "tres trucos para la resaca",
+      "tres equipos de fútbol europeos",
+      "tres cosas redondas",
+      "tres idiomas que no hablas",
+      "tres tragos con ron",
+      "tres personajes históricos",
+      "tres cosas que llevarías a la luna"
+    ]
+  },
+  "rey": {
+    "1": ["Cascada", "Todos beben a la vez, un sorbo corto. Sin alcohol, hacen la ola."],
+    "2": ["Tú", "Elige a alguien: {t:1}."],
+    "3": ["Yo", "Quien sacó la carta {t:1}."],
+    "4": ["Al suelo", "La última persona en tocar el suelo {t:1}."],
+    "5": ["Pulgar", "Pon el pulgar en la mesa cuando quieras. La última en copiarte {t:1}."],
+    "6": ["Categoría", "Elige un tema y digan palabras en ronda. Quien falle {t:1}."],
+    "7": ["Al cielo", "La última persona en levantar la mano {t:1}."],
+    "8": ["Pareja", "Elige compañero: cuando a uno le toque, al otro también, hasta el próximo 8."],
+    "9": ["Rima", "Di una palabra y rimen en ronda. Quien falle {t:1}."],
+    "10": ["Yo nunca", "Di algo que nunca has hecho. Quien sí lo hizo, {t:1}."],
+    "11": ["Regla", "Inventa una regla. Quien la rompa {t:1}."],
+    "12": [
+      "Preguntas",
+      "Si alguien responde una pregunta tuya, {t:1}. Dura hasta la próxima reina."
+    ],
+    "13": ["Rey", "Vierte un poco de tu bebida en la copa del centro."]
+  },
+  "ruleta": [
+    ["Te toca 1", "A ti te toca: {t:1}."],
+    ["Reparte 2", "{r:2} entre quienes quieras."],
+    ["Reto", "El grupo te pone un reto de 30 segundos. Si no lo cumples, {t:1}."],
+    ["Agua", "Descanso: toma un vaso de agua."],
+    ["Vecinos", "Las personas a tu lado {T:1}."],
+    ["Regla", "Inventa una regla para todo el grupo."],
+    ["Todos", "Brindis general: {T:1} todos."],
+    ["Te salvas", "No pasa nada. Elige quién gira ahora."]
+  ]
+}

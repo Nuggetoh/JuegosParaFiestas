@@ -1,0 +1,210 @@
+@let v = p.vista();
+@let yo = p.yo();
+@if (yo) {
+  @if (v.fase === 'juego' && soyBoton()) {
+    <main class="boton-final" [style.background]="colores[yo.equipo!]">
+      <h1>{{ p.nombreEquipo(yo.equipo!) }}</h1>
+      <button [disabled]="p.paso() !== 'activo'" (pointerdown)="presionar()" (click)="presionar()">
+        @switch (p.paso()) {
+          @case ('tutorial') {
+            Espera
+          }
+          @case ('cuenta') {
+            {{ cuenta() }}
+          }
+          @case ('activo') {
+            ¡Listo!
+          }
+          @default {
+            {{ gane() ? '¡Punto!' : 'Esta vez no' }}
+          }
+        }
+      </button>
+      <p>
+        @if (p.paso() === 'activo') {
+          Presiona cuando {{ p.juego()?.boton }}.
+        } @else {
+          Deja este celular a mano, enchufado y sin bloqueo automático de pantalla.
+        }
+      </p>
+    </main>
+  } @else {
+    <main class="angosto columna">
+      <p class="quien">
+        <b>{{ yo.apodo }}</b>
+        @if (yo.equipo !== null) {
+          <span
+            ><i class="punto" [style.background]="colores[yo.equipo]"></i>
+            {{ p.nombreEquipo(yo.equipo) }}</span
+          >
+        }
+      </p>
+      @if (!v.hostConectado) {
+        <p class="panel">La pantalla HOST está desconectada. El juego sigue cuando vuelva.</p>
+      }
+
+      @switch (v.fase) {
+        @case ('juego') {
+          @if (soyLider() && botonPerdido()) {
+            <ng-container [ngTemplateOutlet]="elegirBoton" />
+          }
+          <app-marcador />
+        }
+        @case ('final') {
+          <h1>
+            {{
+              v.equipos[0].puntos > v.equipos[1].puntos ? p.nombreEquipo(0) : p.nombreEquipo(1)
+            }}
+            gana la yincana
+          </h1>
+          <app-marcador />
+        }
+        @case ('equipos') {
+          @if (v.modo === 'elegir') {
+            <h1>Elige tu equipo</h1>
+            @for (i of [0, 1]; track i) {
+              @let gente = p.miembros(i);
+              <button
+                class="equipo-opcion"
+                [style.background]="colores[i]"
+                [disabled]="yo.equipo !== i && gente.length >= 5"
+                [attr.aria-pressed]="yo.equipo === i"
+                (click)="p.hacer('elegirEquipo', { equipo: i })"
+              >
+                <b>{{ p.nombreEquipo(i) }} {{ gente.length }}/5</b>
+                <span>
+                  @for (x of gente; track x.id) {
+                    {{ x.apodo }}{{ $last ? '' : ', ' }}
+                  } @empty {
+                    Aún sin participantes
+                  }
+                </span>
+                @if (yo.equipo === i) {
+                  <span>Estás aquí</span>
+                }
+              </button>
+            }
+          } @else if (yo.equipo === null) {
+            <h1>Esta vez te toca mirar</h1>
+            <p>Los equipos están completos. Podrás jugar en la siguiente yincana.</p>
+          } @else {
+            <h1>Te tocó {{ p.nombreEquipo(yo.equipo) }}</h1>
+            <p>Espera a que el HOST confirme los equipos.</p>
+          }
+        }
+        @case ('lider') {
+          @if (p.miEquipo(); as e) {
+            @if (e.lider) {
+              <h1>{{ p.persona(e.lider)?.apodo }} lidera tu equipo</h1>
+              <p>Esperando al otro equipo.</p>
+            } @else {
+              <h1>¿Quién será el líder?</h1>
+              <p>
+                Voten todos. El líder pone el nombre del equipo y elige el botón. Votos:
+                {{ e.votos }} de {{ p.miembros(yo.equipo).length }}.
+              </p>
+              <div class="columna">
+                @for (x of p.miembros(yo.equipo); track x.id) {
+                  <button
+                    class="suave"
+                    [class.elegido]="e.miVoto === x.id"
+                    [attr.aria-pressed]="e.miVoto === x.id"
+                    (click)="p.hacer('votar', { id: x.id })"
+                  >
+                    {{ x.apodo }}
+                  </button>
+                }
+              </div>
+            }
+          } @else {
+            <h1>Los equipos eligen a sus líderes</h1>
+          }
+        }
+        @case ('preparar') {
+          @if (soyLider()) {
+            <h1>Lideras tu equipo</h1>
+            <form class="panel columna" (submit)="nombrar($event, nombre.value)">
+              <label for="nombre">Nombre del equipo</label>
+              <div class="fila">
+                <input
+                  #nombre
+                  id="nombre"
+                  maxlength="22"
+                  autocomplete="off"
+                  required
+                  [value]="p.miEquipo()!.nombre"
+                />
+                <button>{{ p.miEquipo()!.nombre ? 'Cambiar' : 'Guardar' }}</button>
+              </div>
+            </form>
+            <ng-container [ngTemplateOutlet]="elegirBoton" />
+            @if (p.miEquipo()!.nombre && p.miEquipo()!.boton) {
+              <p><b>Todo listo.</b> El HOST puede comenzar.</p>
+            }
+          } @else if (soyBoton()) {
+            <h1>Este celular será el botón</h1>
+            <p>
+              Desactiva el bloqueo automático de pantalla y, si puedes, déjalo enchufado al lado de
+              la cancha.
+            </p>
+          } @else {
+            <h1>Ya casi comienza</h1>
+            <p>
+              @if (yo.equipo !== null) {
+                {{ p.persona(p.miEquipo()!.lider)?.apodo }} está preparando tu equipo.
+              } @else {
+                Los líderes están preparando sus equipos.
+              }
+            </p>
+          }
+        }
+        @default {
+          @if (cambiando()) {
+            <h1>Cambia tu apodo</h1>
+            <app-datos-persona
+              [apodoInicial]="yo.apodo"
+              [sexoInicial]="yo.sexo"
+              boton="Guardar"
+              (listo)="cambiar($event)"
+            />
+            <button class="suave" (click)="cambiando.set(false)">Volver</button>
+          } @else if (yo.revisar) {
+            <h1>¿Sigues siendo {{ yo.apodo }}?</h1>
+            <p>Viene otra yincana. Puedes conservar tu apodo o elegir uno nuevo.</p>
+            <button class="grande" (click)="p.hacer('conservar')">Conservar</button>
+            <button class="suave" (click)="cambiando.set(true)">Cambiar apodo</button>
+          } @else {
+            <h1>Ya estás en la sala</h1>
+            <p>
+              Hay {{ v.personas.length }} {{ v.personas.length === 1 ? 'persona' : 'personas' }}. La
+              yincana parte desde la pantalla HOST.
+            </p>
+            <button class="suave" (click)="cambiando.set(true)">Cambiar apodo</button>
+          }
+        }
+      }
+    </main>
+  }
+
+  <ng-template #elegirBoton>
+    <section class="panel columna">
+      <h2>
+        {{
+          v.fase === 'juego' ? 'El botón se desconectó. Elige otro' : 'Elige el botón de victoria'
+        }}
+      </h2>
+      <p>Será el celular que tu equipo presiona al terminar cada juego. No mostrará el marcador.</p>
+      @for (x of p.miembros(yo.equipo); track x.id) {
+        <button
+          class="suave"
+          [class.elegido]="p.miEquipo()!.boton === x.id"
+          [attr.aria-pressed]="p.miEquipo()!.boton === x.id"
+          [disabled]="!x.conectado"
+          (click)="p.hacer('elegirBoton', { id: x.id })"
+        >
+          Celular de {{ x.apodo }}{{ x.conectado ? '' : ' (desconectado)' }}
+        </button>
+      }
+    </section>
+  </ng-template>
+}

@@ -1,0 +1,88 @@
+<main class="noche">
+  @if (juego(); as j) {
+    <button class="suave" (click)="juego.set(null)">Todos los juegos para beber</button>
+    <h1>{{ j.nombre }}</h1>
+    <div [class.dos]="j.enPantalla">
+      @if (j.enPantalla) {
+        <section class="columna">
+          <div class="carta" [class.boom]="explotada()">
+            @if (mesa().turno) {
+              <p>
+                Le toca a <b>{{ mesa().turno }}</b>
+              </p>
+            }
+            @if (mesa().carta !== null) {
+              @let n = naipe(mesa().carta!);
+              <div class="naipe" [class.rojo]="n.rojo">
+                <small>{{ n.valor }}</small
+                >{{ n.palo }}
+              </div>
+            }
+            @if (explotada()) {
+              <h2>¡Explotó!</h2>
+              <p>{{ trago('Quien tiene el objeto {t:2}.') }}</p>
+            } @else {
+              @if (j.id === 'nunca' || j.id === 'probable') {
+                <p>{{ mesa().texto }}</p>
+                <h2>{{ mesa().titulo }}</h2>
+              } @else {
+                <h2>{{ mesa().titulo }}</h2>
+                <p>{{ mesa().texto }}</p>
+              }
+              @if (j.id === 'tres' && restan() !== null) {
+                <p class="gigante">{{ restan() || '¡Tiempo!' }}</p>
+              }
+            }
+          </div>
+          <div class="fila">
+            @for (b of botones(); track b[0]) {
+              <button class="grande crece" (click)="avanzar(b[1])">{{ b[0] }}</button>
+            }
+          </div>
+        </section>
+      }
+      <section class="columna">
+        <ol class="pasos">
+          @for (x of j.pasos; track $index) {
+            <li>
+              <span>{{ trago(x) }}</span>
+            </li>
+          }
+        </ol>
+        <h2>Qué necesitan</h2>
+        <ul class="lista">
+          @for (m of j.materiales; track m) {
+            <li>{{ m }}</li>
+          }
+        </ul>
+      </section>
+    </div>
+  } @else {
+    <button class="suave" (click)="salir.emit()">Volver a la sala</button>
+    <h1>Juegos para beber</h1>
+    <p>
+      Solo para mayores de 18. Se juega con sorbos, no con vasos enteros: alternen con agua, coman
+      algo y nadie que haya tomado maneja. Hagan la yincana antes.
+    </p>
+    <button
+      class="suave"
+      role="switch"
+      [attr.aria-checked]="!alcohol()"
+      [class.elegido]="!alcohol()"
+      (click)="alcohol.set(!alcohol())"
+    >
+      {{ alcohol() ? 'Jugar sin alcohol' : 'Sin alcohol: los sorbos son puntos' }}
+    </button>
+    @for (g of grupos; track g.titulo) {
+      <h2>{{ g.titulo }}</h2>
+      <div class="rejilla">
+        @for (j of g.lista; track j.id) {
+          <button class="tarjeta" (click)="abrir(j)">
+            <b>{{ j.nombre }}</b><span>{{ trago(j.resumen) }}</span
+            ><small>{{ j.personas }}</small>
+          </button>
+        }
+      </div>
+    }
+  }
+</main>
